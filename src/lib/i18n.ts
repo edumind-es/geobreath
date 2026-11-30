@@ -108,6 +108,12 @@ export interface AppTranslations {
     pattern478Desc: string;
     patternSigh: string;
     patternSighDesc: string;
+    patternCoherence: string;
+    patternCoherenceDesc: string;
+    patternLongExhale: string;
+    patternLongExhaleDesc: string;
+    patternDoubleExhale: string;
+    patternDoubleExhaleDesc: string;
     // Modo aula
     roundsTarget: string;
     roundsTargetHint: string;
@@ -202,6 +208,12 @@ export const translations: Record<Language, AppTranslations> = {
         pattern478Desc: "Exhalación alargada para bajar revoluciones.",
         patternSigh: "Suspiro fisiológico",
         patternSighDesc: "Doble inspiración y exhalación larga. Cinco minutos al día.",
+        patternCoherence: "Coherencia 5-5",
+        patternCoherenceDesc: "Seis respiraciones por minuto, el ritmo lento más estudiado. Fácil de contar.",
+        patternLongExhale: "Exhalación larga 4-6",
+        patternLongExhaleDesc: "Seis por minuto soltando el aire más despacio de lo que entra. Vuelta a la calma.",
+        patternDoubleExhale: "Exhalación doble 3-6",
+        patternDoubleExhaleDesc: "Exhalar el doble de lo que se inspira, sin retenciones. Ciclo corto, apto para pequeños.",
         roundsTarget: "Rondas",
         roundsTargetHint: "La sesión se detiene sola al completarlas.",
         roundsFree: "Libre",
@@ -293,6 +305,12 @@ export const translations: Record<Language, AppTranslations> = {
         pattern478Desc: "Exhalación alongada para baixar revolucións.",
         patternSigh: "Suspiro fisiolóxico",
         patternSighDesc: "Dobre inspiración e exhalación longa. Cinco minutos ao día.",
+        patternCoherence: "Coherencia 5-5",
+        patternCoherenceDesc: "Seis respiracións por minuto, o ritmo lento máis estudado. Fácil de contar.",
+        patternLongExhale: "Exhalación longa 4-6",
+        patternLongExhaleDesc: "Seis por minuto soltando o aire máis amodo do que entra. Volta á calma.",
+        patternDoubleExhale: "Exhalación dobre 3-6",
+        patternDoubleExhaleDesc: "Exhalar o dobre do que se inspira, sen retencións. Ciclo curto, apto para pequenos.",
         roundsTarget: "Roldas",
         roundsTargetHint: "A sesión detense soa ao completalas.",
         roundsFree: "Libre",
@@ -384,6 +402,12 @@ export const translations: Record<Language, AppTranslations> = {
         pattern478Desc: "Exhalació allargada per baixar revolucions.",
         patternSigh: "Sospir fisiològic",
         patternSighDesc: "Doble inspiració i exhalació llarga. Cinc minuts al dia.",
+        patternCoherence: "Coherència 5-5",
+        patternCoherenceDesc: "Sis respiracions per minut, el ritme lent més estudiat. Fàcil de comptar.",
+        patternLongExhale: "Exhalació llarga 4-6",
+        patternLongExhaleDesc: "Sis per minut deixant anar l'aire més a poc a poc del que entra. Tornada a la calma.",
+        patternDoubleExhale: "Exhalació doble 3-6",
+        patternDoubleExhaleDesc: "Exhalar el doble del que s'inspira, sense retencions. Cicle curt, apte per a petits.",
         roundsTarget: "Rondes",
         roundsTargetHint: "La sessió s'atura sola en completar-les.",
         roundsFree: "Lliure",
@@ -475,6 +499,12 @@ export const translations: Record<Language, AppTranslations> = {
         pattern478Desc: "Arnasa botatzea luzatuta, erritmoa jaisteko.",
         patternSigh: "Hasperen fisiologikoa",
         patternSighDesc: "Arnasa bi aldiz hartu eta luze bota. Bost minutu egunean.",
+        patternCoherence: "Koherentzia 5-5",
+        patternCoherenceDesc: "Sei arnasketa minutuko, gehien aztertu den erritmo motela. Zenbatzeko erraza.",
+        patternLongExhale: "Arnasa luze bota 4-6",
+        patternLongExhaleDesc: "Sei minutuko, airea hartu baino mantsoago botaz. Lasaitasunera itzultzeko.",
+        patternDoubleExhale: "Arnasa bikoitz bota 3-6",
+        patternDoubleExhaleDesc: "Hartu baino bi aldiz luzeago bota, eutsi gabe. Ziklo laburra, txikientzat egokia.",
         roundsTarget: "Txandak",
         roundsTargetHint: "Saioa bakarrik gelditzen da osatzean.",
         roundsFree: "Askea",
@@ -566,6 +596,12 @@ export const translations: Record<Language, AppTranslations> = {
         pattern478Desc: "A longer exhale to wind down.",
         patternSigh: "Physiological sigh",
         patternSighDesc: "Double inhale and long exhale. Five minutes a day.",
+        patternCoherence: "Coherence 5-5",
+        patternCoherenceDesc: "Six breaths per minute, the most studied slow pace. Easy to count.",
+        patternLongExhale: "Long exhale 4-6",
+        patternLongExhaleDesc: "Six per minute, breathing out more slowly than in. For winding down.",
+        patternDoubleExhale: "Double exhale 3-6",
+        patternDoubleExhaleDesc: "Breathe out for twice as long as you breathe in, no holds. Short cycle, fine for young children.",
         roundsTarget: "Rounds",
         roundsTargetHint: "The session stops on its own once completed.",
         roundsFree: "Open",
@@ -657,6 +693,12 @@ export const translations: Record<Language, AppTranslations> = {
         pattern478Desc: "延长呼气，帮助放慢节奏。",
         patternSigh: "生理性叹息",
         patternSighDesc: "两次吸气加一次长呼气。每天五分钟。",
+        patternCoherence: "谐振 5-5",
+        patternCoherenceDesc: "每分钟六次，研究最多的慢呼吸节奏。容易数拍。",
+        patternLongExhale: "长呼气 4-6",
+        patternLongExhaleDesc: "每分钟六次，呼气比吸气更慢。帮助恢复平静。",
+        patternDoubleExhale: "双倍呼气 3-6",
+        patternDoubleExhaleDesc: "呼气时间是吸气的两倍，不屏气。周期短，适合年幼的孩子。",
         roundsTarget: "轮数",
         roundsTargetHint: "完成后练习会自动停止。",
         roundsFree: "不限",

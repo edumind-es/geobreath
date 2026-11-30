@@ -43,6 +43,7 @@ export interface PremiumProgram {
 
 // Biblioteca de programas basados en evidencia (tiempos reales por fase).
 // Se reutilizan 5 slugs previos para no huérfanar favoritos/historial + 2 nuevos.
+// «antes-de-dormir» y «exhalacion-doble» se añaden con sus estudios en EVIDENCIA.md.
 export const premiumPrograms: PremiumProgram[] = [
     {
         slug: "coherencia-cardiaca",
@@ -178,6 +179,47 @@ export const premiumPrograms: PremiumProgram[] = [
             pattern: [
                 { phase: "I", seconds: 5 },
                 { phase: "E", seconds: 5 },
+            ],
+        },
+    },
+    {
+        // Tsai et al. (2015): 20 min a 0,1 Hz antes de acostarse; Laborde et al.
+        // (2019): 15 min cada noche durante 30 días. Ver EVIDENCIA.md.
+        slug: "antes-de-dormir",
+        title: "Antes de dormir",
+        summary: "Quince minutos a seis respiraciones por minuto (5 s dentro, 5 s fuera) al acostarse, el formato de los estudios sobre respiración lenta y calidad del sueño.",
+        duration: "15 min",
+        cadence: "5-5 · 6/min",
+        focus: "Sueño y descanso",
+        access: "member",
+        accent: "from-indigo-300/25 to-sky-300/15",
+        sessionParams: {
+            n: 2,
+            secPerPhase: 5,
+            targetCycles: 90,
+            pattern: [
+                { phase: "I", seconds: 5 },
+                { phase: "E", seconds: 5 },
+            ],
+        },
+    },
+    {
+        // Proporción 1:2 de Bae et al. (2021) en ciclo corto. Ver EVIDENCIA.md.
+        slug: "exhalacion-doble",
+        title: "Exhalación doble",
+        summary: "Inspira 3 s y exhala 6 s, sin retenciones: la exhalación dura el doble. Ciclo corto, pensado para quien no llega cómodo a los diez segundos por respiración.",
+        duration: "3 min",
+        cadence: "3-6 · proporción 1:2",
+        focus: "Calma en ciclo corto",
+        access: "member",
+        accent: "from-teal-300/25 to-emerald-300/15",
+        sessionParams: {
+            n: 2,
+            secPerPhase: 4.5,
+            targetCycles: 20,
+            pattern: [
+                { phase: "I", seconds: 3 },
+                { phase: "E", seconds: 6 },
             ],
         },
     },

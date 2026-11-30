@@ -243,6 +243,27 @@ describe("patrones con respaldo", () => {
         expect(exhalacion.seconds).toBeGreaterThan(inspiracion);
     });
 
+    it("coherencia y exhalación larga van a seis respiraciones por minuto", () => {
+        for (const id of ["coherencia", "exhalacion-larga"]) {
+            const guia = PATRONES_GUIA.find((entrada) => entrada.id === id)!;
+            expect(60 / duracionCiclo(guia.pasos)).toBe(6);
+        }
+    });
+
+    it("las exhalaciones alargadas no llevan retención y exhalan más de lo que inspiran", () => {
+        for (const id of ["exhalacion-larga", "exhalacion-doble"]) {
+            const guia = PATRONES_GUIA.find((entrada) => entrada.id === id)!;
+            expect(guia.pasos.some((paso) => paso.phase === "H")).toBe(false);
+            const [inspira, exhala] = guia.pasos;
+            expect(exhala.seconds).toBeGreaterThan(inspira.seconds);
+        }
+    });
+
+    it("la exhalación doble guarda la proporción 1:2", () => {
+        const doble = PATRONES_GUIA.find((guia) => guia.id === "exhalacion-doble")!;
+        expect(doble.pasos[1].seconds).toBe(doble.pasos[0].seconds * 2);
+    });
+
     it("tienen identificadores únicos", () => {
         const ids = PATRONES_GUIA.map((guia) => guia.id);
         expect(new Set(ids).size).toBe(ids.length);

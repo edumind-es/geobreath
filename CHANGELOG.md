@@ -2,6 +2,17 @@
 
 Formato libre, en español, de más reciente a más antiguo.
 
+## Sin publicar · Biblioteca ampliada con evidencia
+
+- **Patrones con respaldo:** tres nuevos en la portada —coherencia 5-5,
+  exhalación larga 4-6 y exhalación doble 3-6—, con nombre y descripción en
+  los seis idiomas. Ninguno lleva retenciones.
+- **Programas:** «Antes de dormir» (5-5, 15 min) y «Exhalación doble» (3-6).
+- **`EVIDENCIA.md`:** 19 referencias con DOI, qué respalda cada patrón y
+  programa, qué se sabe en infancia y qué candidatos se descartaron.
+- Tres pruebas nuevas (58 en total). Sin cambio de versión: pendiente de
+  revisión del autor.
+
 ## 2.0.3 — 2026-09-26 · Corrección VCER
 
 Objetivo: que la app cumpla lo que declara y alcance «Recomendable» en la

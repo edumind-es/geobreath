@@ -52,6 +52,9 @@ Zeitzer, J. M., Spiegel, D., & Huberman, A. D. (2023). Brief structured respirat
 practices enhance mood and reduce physiological arousal. *Cell Reports Medicine*,
 4(1), 100895. https://doi.org/10.1016/j.xcrm.2022.100895
 
+El resto de estudios que respaldan los patrones y programas, con sus DOI y
+sus límites, están en [EVIDENCIA.md](EVIDENCIA.md).
+
 ## Propio
 
 Logotipo e iconos de la PWA (`public/logo_geobreath.png`, `public/icons/*`),

@@ -26,14 +26,14 @@ npm run build && npm start
 
 ```bash
 npm run lint
-npm test               # vitest: 55 pruebas (secuencias de fases, resp/min, patrones)
+npm test               # vitest: 58 pruebas (secuencias de fases, resp/min, patrones)
 ```
 
 El CI de GitHub (`.github/workflows/ci.yml`) pasa lint, pruebas y compilación en cada PR. No despliega.
 
 ## Cómo modificarlo
 
-- **Añadir un patrón con respaldo:** `src/features/breathing/lib/patrones.ts`, array `PATRONES_GUIA` (id, claves de nombre/descripción y pasos `{ phase: "I" | "E" | "H", seconds }`). Añade las dos claves de texto en `src/lib/i18n.ts` (interfaz `AppTranslations` y los seis idiomas). Las pruebas de `__tests__/patrones.test.ts` comprueban que ningún patrón supera el umbral de retención.
+- **Añadir un patrón con respaldo:** `src/features/breathing/lib/patrones.ts`, array `PATRONES_GUIA` (id, claves de nombre/descripción y pasos `{ phase: "I" | "E" | "H", seconds }`). Añade las dos claves de texto en `src/lib/i18n.ts` (interfaz `AppTranslations` y los seis idiomas). Las pruebas de `__tests__/patrones.test.ts` comprueban que ningún patrón supera el umbral de retención. Anota el estudio que lo respalda en [EVIDENCIA.md](EVIDENCIA.md).
 - **Añadir un idioma:** en `src/lib/i18n.ts` amplía el tipo `Language` y añade el bloque de traducciones; en `src/features/breathing/lib/breathing.ts` súmalo a `LANGUAGE_OPTIONS`; en `src/features/breathing/hooks/useBreathingSession.ts` añade su código BCP 47 a `HTML_LANG`; en `src/lib/useBreathingFeedback.ts` añade la voz del navegador a `speechLocaleMap` y, si grabas clips `I.mp3`, `E.mp3`, `H.mp3` en `public/audio/<idioma>/`, inclúyelo en `CLIP_LANGS`.
 - **Añadir un programa de la zona con cuenta:** `src/features/premium/data/programs.ts`, array `premiumPrograms` (slug estable, textos, `sessionParams` con los tiempos por fase).
 - **Cambiar los pictogramas:** sustituye `public/img/inspiro.png`, `exhalo.png`, `aguanta.png` (500×500) y actualiza [CREDITS.md](CREDITS.md) y la atribución de `src/features/breathing/components/FaqDialog.tsx` si dejan de ser de ARASAAC.
@@ -46,7 +46,8 @@ El CI de GitHub (`.github/workflows/ci.yml`) pasa lint, pruebas y compilación e
 Este recurso se ha desarrollado con *vibe coding* con asistencia de IA (Claude Code y ChatGPT), según la [política de IA de EDUmind](https://edumind.es/es/legal/ia). Lo que ha comprobado el autor:
 
 - Los tiempos de los cuatro patrones con respaldo y de los programas (resonancia 5,5-5,5, caja 4-4-4-4, 4-7-8, suspiro fisiológico 2+1/6, coherencia 5-5) y la referencia de Balban et al. (2023), con DOI, en la ayuda y en `CREDITS.md`.
-- Las 55 pruebas automáticas (`npm test`) y el CI (lint, pruebas, compilación) en cada PR.
+- **Pendiente de revisión del autor:** los tres patrones y los dos programas añadidos el 2026-11-30 (coherencia 5-5, exhalación larga 4-6, exhalación doble 3-6, «Antes de dormir») y las referencias de [EVIDENCIA.md](EVIDENCIA.md), localizadas con IA a partir de resúmenes.
+- Las pruebas automáticas (`npm test`) y el CI (lint, pruebas, compilación) en cada PR.
 - La revisión de licencias y del material de terceros (`CREDITS.md`, `OFL.txt`).
 - Los textos que ve el alumnado en los seis idiomas (`src/lib/i18n.ts`).
 - La ejecución en navegador de escritorio y móvil, incluido el manejo solo con teclado.

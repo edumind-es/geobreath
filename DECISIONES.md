@@ -29,9 +29,14 @@ borrado de cuenta desde la propia app.
 
 ## Patrones con respaldo, no por variedad
 
-Los cuatro patrones de `src/features/breathing/lib/patrones.ts` existen porque
+Los patrones de `src/features/breathing/lib/patrones.ts` existen porque
 hay evidencia detrás (resonancia ≈0,1 Hz, caja, 4-7-8, suspiro fisiológico de
-Balban et al., 2023). Ninguno supera el umbral de aviso de retención (10 s),
+Balban et al., 2023). El 2026-11-30 se añadieron coherencia 5-5, exhalación
+larga 4-6 y exhalación doble 3-6: los tres sin retenciones, porque la
+literatura respalda mejor el ritmo lento y la exhalación alargada que las
+apneas. El detalle de cada estudio y sus límites está en `EVIDENCIA.md`, que
+también recoge que la caja y el 4-7-8 tienen menos respaldo que respirar a
+seis por minuto. Ninguno supera el umbral de aviso de retención (10 s),
 y el editor avisa por encima de ese umbral pensando en niñas y niños.
 
 ## Pictogramas ARASAAC
