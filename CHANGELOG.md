@@ -2,6 +2,27 @@
 
 Formato libre, en español, de más reciente a más antiguo.
 
+## Sin publicar · Escenario único y accesibilidad universal
+
+- **La portada es la figura.** Ocupa toda la pantalla y es el único control
+  para respirar: se toca (o se pulsa espacio) para empezar y para pausar.
+  Mientras se respira desaparece todo lo demás.
+- **En reposo** quedan una barra mínima (accesibilidad, ayuda, ajustes) y una
+  etiqueta con la respiración elegida. Los controles de siempre —rutinas,
+  figura, ritmo, editor, idioma, acceso— pasan a un panel «Ajustes».
+- **Panel «Accesibilidad»**, agrupado por necesidad: visión (alto contraste,
+  texto grande, voz), audición (aviso visual en cada cambio de fase,
+  vibración, sonido), comprensión (pictogramas, cuenta de segundos) y
+  movimiento (menos movimiento). Se guarda en el dispositivo y, sin nada
+  guardado, respeta el contraste pedido al sistema.
+- **Siempre activo:** cada fase lleva palabra, símbolo y color; toda la figura
+  es un botón; el foco queda atrapado en los paneles y vuelve a su origen.
+- Se retiran de la portada las fichas de estadística, la tarjeta de marca, el
+  medidor de reto y el modo foco (ya no hace falta: todo es foco). Las rutinas
+  rápidas cambian el ritmo pero ya no tocan los apoyos sensoriales.
+- Textos nuevos en los seis idiomas. El contrato de URL del modo incrustado
+  no cambia; con `embed=1` los ajustes solo se ofrecen si se pide `panel=1`.
+
 ## Sin publicar · Biblioteca ampliada con evidencia
 
 - **Patrones con respaldo:** tres nuevos en la portada —coherencia 5-5,

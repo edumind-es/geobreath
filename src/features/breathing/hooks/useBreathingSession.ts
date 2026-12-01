@@ -15,12 +15,14 @@ import { useBreathingFeedback } from "@/lib/useBreathingFeedback";
 import { useWakeLock } from "@/lib/useWakeLock";
 import type { Phase, PhaseStep } from "@/lib/geoLogic";
 import {
+    ACCESIBILIDAD_POR_DEFECTO,
     borrarPreferencias,
     guardarPreferencias,
     leerPreferencias,
     MAX_PATRONES,
     RONDAS_MAX,
     RONDAS_MIN,
+    type AjustesAccesibilidad,
     type ModoEditor,
     type PatronGuardado,
 } from "@/lib/almacenLocal";
@@ -46,6 +48,14 @@ import { phaseLabel, shapeLabel, type ShapeValue } from "../lib/breathing";
 const HTML_LANG: Record<Language, string> = { es: "es", gl: "gl", cat: "ca", eu: "eu", en: "en", zh: "zh" };
 
 export type Preset = "calm" | "focus" | "recover";
+
+/** Panel lateral abierto sobre el escenario, si lo hay. */
+export type PanelAbierto = "ajustes" | "accesibilidad" | null;
+
+/** Dos ciclos son el mismo si coinciden fase a fase y segundo a segundo. */
+function mismosPasos(a: PhaseStep[], b: PhaseStep[]): boolean {
+    return a.length === b.length && a.every((paso, i) => paso.phase === b[i].phase && paso.seconds === b[i].seconds);
+}
 
 /**
  * Configuración de cada preajuste, en un único sitio.
@@ -88,8 +98,9 @@ export function useBreathingSession() {
     const [seconds, setSeconds] = useState(4);
     const [currentPhase, setCurrentPhase] = useState<Phase>("I");
     const [lang, setLang] = useState<Language>("es");
-    const [focusMode, setFocusMode] = useState(false);
+    const [panelAbierto, setPanelAbierto] = useState<PanelAbierto>(null);
     const [showFaq, setShowFaq] = useState(false);
+    const [accesibilidad, setAccesibilidad] = useState<AjustesAccesibilidad>(ACCESIBILIDAD_POR_DEFECTO);
     const [sound, setSound] = useState(true);
     const [vibe, setVibe] = useState(true);
     const [tts, setTts] = useState(false);
@@ -135,8 +146,20 @@ export function useBreathingSession() {
     const activeShapeLabel = shapeLabel(ladosEfectivos, t);
     const activePictogram =
         currentPhase === "I" ? "/img/inspiro.png" : currentPhase === "E" ? "/img/exhalo.png" : "/img/aguanta.png";
-    const activeSupportCount = [sound, vibe, showPictos, tts].filter(Boolean).length;
-    const compactMode = focusMode || (embedded && !panelForzado);
+
+    // Nombre y tiempos de la respiración elegida: es la única etiqueta que
+    // acompaña a la figura en reposo. Si el ciclo coincide con un patrón con
+    // respaldo se usa su nombre; si no, el de la figura.
+    const guiaActiva =
+        modoEditor === "avanzado" ? PATRONES_GUIA.find((guia) => mismosPasos(guia.pasos, pasosEditables)) : undefined;
+    const nombreRespiracion = guiaActiva ? t[guiaActiva.nombreKey] : modoEditor === "avanzado" ? t.customized : activeShapeLabel;
+    const comaDecimal = lang !== "en" && lang !== "zh";
+    const textoSegundos = (valor: number) => (comaDecimal ? String(valor).replace(".", ",") : String(valor));
+    const todosIguales = pasosEditables.every((paso) => paso.seconds === pasosEditables[0]?.seconds);
+    const tiemposRespiracion =
+        todosIguales && pasosEditables.length > 4
+            ? `${pasosEditables.length} × ${textoSegundos(pasosEditables[0].seconds)} s`
+            : pasosEditables.map((paso) => textoSegundos(paso.seconds)).join("-");
 
     // Modo embed y estrategia de partida, desde la URL.
     //
@@ -168,6 +191,12 @@ export function useBreathingSession() {
         if (guardadas.pasosLibres !== undefined) setPasosLibres(guardadas.pasosLibres);
         if (guardadas.patronesGuardados !== undefined) setPatronesGuardados(guardadas.patronesGuardados);
         if (guardadas.objetivoRondas !== undefined) setObjetivoRondas(guardadas.objetivoRondas);
+        if (guardadas.accesibilidad !== undefined) {
+            setAccesibilidad(guardadas.accesibilidad);
+        } else if (window.matchMedia("(prefers-contrast: more)").matches) {
+            // Sin nada guardado, se respeta lo que la persona ya pidió al sistema.
+            setAccesibilidad({ ...ACCESIBILIDAD_POR_DEFECTO, altoContraste: true });
+        }
         setHidratado(true);
 
         const params = new URLSearchParams(window.location.search);
@@ -242,6 +271,7 @@ export function useBreathingSession() {
             pasosLibres,
             patronesGuardados,
             objetivoRondas,
+            accesibilidad,
         });
     }, [
         hidratado,
@@ -258,6 +288,7 @@ export function useBreathingSession() {
         pasosLibres,
         patronesGuardados,
         objetivoRondas,
+        accesibilidad,
     ]);
 
     // Apoyos sensoriales (sonido, vibración, voz)
@@ -315,11 +346,38 @@ export function useBreathingSession() {
         document.documentElement.lang = HTML_LANG[lang];
     }, [lang]);
 
-    // Modal de ayuda: bloquear scroll + cerrar con Escape
+    // Accesibilidad: contraste y tamaño de texto se aplican a todo el documento
+    // (paneles incluidos) mediante atributos que lee globals.css.
     useEffect(() => {
-        if (!showFaq) return;
+        const raiz = document.documentElement;
+        if (accesibilidad.altoContraste) raiz.dataset.geoContraste = "alto";
+        else delete raiz.dataset.geoContraste;
+        if (accesibilidad.textoGrande) raiz.dataset.geoTexto = "grande";
+        else delete raiz.dataset.geoTexto;
+        return () => {
+            delete raiz.dataset.geoContraste;
+            delete raiz.dataset.geoTexto;
+        };
+    }, [accesibilidad.altoContraste, accesibilidad.textoGrande]);
+
+    // Mientras se respira solo existe la figura: se oculta la franja superior,
+    // se bloquea el desplazamiento y la pantalla vuelve arriba.
+    useEffect(() => {
+        document.body.dataset.geoRespirando = isPlaying ? "true" : "false";
+        if (isPlaying) window.scrollTo(0, 0);
+        return () => {
+            delete document.body.dataset.geoRespirando;
+        };
+    }, [isPlaying]);
+
+    // Ayuda y paneles laterales: bloquear scroll + cerrar con Escape
+    const hayModal = showFaq || panelAbierto !== null;
+    useEffect(() => {
+        if (!hayModal) return;
         const handleEscape = (event: KeyboardEvent) => {
-            if (event.key === "Escape") setShowFaq(false);
+            if (event.key !== "Escape") return;
+            setShowFaq(false);
+            setPanelAbierto(null);
         };
         const previousOverflow = document.body.style.overflow;
         document.body.style.overflow = "hidden";
@@ -328,23 +386,30 @@ export function useBreathingSession() {
             document.body.style.overflow = previousOverflow;
             window.removeEventListener("keydown", handleEscape);
         };
-    }, [showFaq]);
+    }, [hayModal]);
 
-    // Atajos de teclado: espacio (play/pausa), f (foco), ? (ayuda)
+    // Con las rondas ya completadas, volver a empezar parte de cero.
+    const rondasCompletadas = objetivoRondas !== null && cycles >= objetivoRondas;
+    const togglePlaying = () => {
+        if (!isPlaying && rondasCompletadas) setCycles(0);
+        setIsPlaying((value) => !value);
+    };
+
+    // Atajos de teclado: espacio (play/pausa), ? (ayuda)
     useEffect(() => {
         const handleShortcuts = (event: KeyboardEvent) => {
             const target = event.target as HTMLElement | null;
             const isEditableTarget = target ? ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName) : false;
             if (isEditableTarget) return;
-            if (showFaq && event.key !== "Escape") return;
+            // Con un diálogo abierto, el teclado es para sus controles.
+            if (hayModal) return;
+            // Sobre un botón, el espacio ya lo pulsa: no se duplica la acción.
+            if (target?.closest("button, a") && event.code === "Space") return;
 
             if (event.code === "Space") {
                 event.preventDefault();
+                if (!isPlaying && rondasCompletadas) setCycles(0);
                 setIsPlaying((value) => !value);
-            }
-            if (event.key.toLowerCase() === "f") {
-                event.preventDefault();
-                setFocusMode((value) => !value);
             }
             if (event.key === "?") {
                 event.preventDefault();
@@ -353,9 +418,8 @@ export function useBreathingSession() {
         };
         window.addEventListener("keydown", handleShortcuts);
         return () => window.removeEventListener("keydown", handleShortcuts);
-    }, [showFaq]);
+    }, [hayModal, isPlaying, rondasCompletadas]);
 
-    const togglePlaying = () => setIsPlaying((value) => !value);
 
     const applyPreset = (preset: Preset) => {
         setCycles(0);
@@ -363,10 +427,8 @@ export function useBreathingSession() {
         const config = PRESETS[preset];
         setSides(config.sides);
         setSeconds(config.seconds);
-        setSound(config.sound);
-        setVibe(config.vibe);
-        setTts(config.tts);
-        setShowPictos(config.pictos);
+        // Una rutina cambia el ritmo, nunca los apoyos: sonido, vibración, voz
+        // y pictogramas son decisiones de accesibilidad de cada persona.
         // Una rutina rápida es un punto de partida limpio, sin tiempos a medida.
         setTiemposPorLado(null);
         setModoEditor("simple");
@@ -481,6 +543,10 @@ export function useBreathingSession() {
         setCurrentPhase("I");
     };
 
+    /** Activa o desactiva un ajuste de accesibilidad. */
+    const cambiarAccesibilidad = (clave: keyof AjustesAccesibilidad, valor: boolean) =>
+        setAccesibilidad((ajustes) => ({ ...ajustes, [clave]: valor }));
+
     /** Borra todo lo que GeoBreath guarda en este navegador. */
     const olvidarDatosLocales = () => {
         borrarPreferencias();
@@ -500,8 +566,9 @@ export function useBreathingSession() {
         seconds,
         currentPhase,
         lang,
-        focusMode,
+        panelAbierto,
         showFaq,
+        accesibilidad,
         sound,
         vibe,
         tts,
@@ -520,8 +587,8 @@ export function useBreathingSession() {
         activePhaseLabel,
         activeShapeLabel,
         activePictogram,
-        activeSupportCount,
-        compactMode,
+        nombreRespiracion,
+        tiemposRespiracion,
         pattern,
         ladosEfectivos,
         pasosEditables,
@@ -532,7 +599,7 @@ export function useBreathingSession() {
         // acciones / setters
         setSeconds,
         setLang,
-        setFocusMode,
+        setPanelAbierto,
         setShowFaq,
         setSound,
         setVibe,
@@ -557,6 +624,7 @@ export function useBreathingSession() {
         borrarPatron,
         cambiarObjetivoRondas,
         aplicarPatronGuia,
+        cambiarAccesibilidad,
         olvidarDatosLocales,
     };
 }

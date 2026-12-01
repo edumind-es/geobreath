@@ -119,6 +119,30 @@ export interface AppTranslations {
     roundsTargetHint: string;
     roundsFree: string;
     roundsDone: string;
+    // Escenario único y accesibilidad
+    settings: string;
+    accessibility: string;
+    tapToStart: string;
+    changeBreathing: string;
+    a11yVision: string;
+    a11yHearing: string;
+    a11yUnderstanding: string;
+    a11yMotion: string;
+    highContrast: string;
+    highContrastDesc: string;
+    largeText: string;
+    largeTextDesc: string;
+    voiceDesc: string;
+    visualCue: string;
+    visualCueDesc: string;
+    vibrationDesc: string;
+    soundDesc: string;
+    pictogramsDesc: string;
+    countSeconds: string;
+    countSecondsDesc: string;
+    lessMotion: string;
+    lessMotionDesc: string;
+    a11yAlways: string;
 }
 
 export const translations: Record<Language, AppTranslations> = {
@@ -217,7 +241,30 @@ export const translations: Record<Language, AppTranslations> = {
         roundsTarget: "Rondas",
         roundsTargetHint: "La sesión se detiene sola al completarlas.",
         roundsFree: "Libre",
-        roundsDone: "Rondas completadas"
+        roundsDone: "Rondas completadas",
+        settings: "Ajustes",
+        accessibility: "Accesibilidad",
+        tapToStart: "Toca la figura para empezar",
+        changeBreathing: "Cambiar respiración",
+        a11yVision: "Visión",
+        a11yHearing: "Audición",
+        a11yUnderstanding: "Comprensión",
+        a11yMotion: "Movimiento",
+        highContrast: "Alto contraste",
+        highContrastDesc: "Fondo negro, trazos gruesos y colores vivos.",
+        largeText: "Texto grande",
+        largeTextDesc: "Palabras, números y botones más grandes.",
+        voiceDesc: "Una voz dice cada fase.",
+        visualCue: "Aviso visual",
+        visualCueDesc: "La pantalla se ilumina en cada cambio de fase, como alternativa al sonido.",
+        vibrationDesc: "El dispositivo vibra de forma distinta en cada fase.",
+        soundDesc: "Un tono suave marca cada fase.",
+        pictogramsDesc: "Un dibujo muestra qué hacer en cada fase.",
+        countSeconds: "Cuenta de segundos",
+        countSecondsDesc: "Un número indica cuánto queda de cada fase.",
+        lessMotion: "Menos movimiento",
+        lessMotionDesc: "La figura no cambia de tamaño ni deja estela.",
+        a11yAlways: "Siempre activo: cada fase se distingue por palabra, símbolo y color; toda la figura es un botón; funciona con teclado (espacio) y con lector de pantalla."
     },
     gl: {
         inspire: "Inspira",
@@ -314,7 +361,30 @@ export const translations: Record<Language, AppTranslations> = {
         roundsTarget: "Roldas",
         roundsTargetHint: "A sesión detense soa ao completalas.",
         roundsFree: "Libre",
-        roundsDone: "Roldas completadas"
+        roundsDone: "Roldas completadas",
+        settings: "Axustes",
+        accessibility: "Accesibilidade",
+        tapToStart: "Toca a figura para comezar",
+        changeBreathing: "Cambiar respiración",
+        a11yVision: "Visión",
+        a11yHearing: "Audición",
+        a11yUnderstanding: "Comprensión",
+        a11yMotion: "Movemento",
+        highContrast: "Alto contraste",
+        highContrastDesc: "Fondo negro, trazos grosos e cores vivas.",
+        largeText: "Texto grande",
+        largeTextDesc: "Palabras, números e botóns máis grandes.",
+        voiceDesc: "Unha voz di cada fase.",
+        visualCue: "Aviso visual",
+        visualCueDesc: "A pantalla ilumínase en cada cambio de fase, como alternativa ao son.",
+        vibrationDesc: "O dispositivo vibra de forma distinta en cada fase.",
+        soundDesc: "Un ton suave marca cada fase.",
+        pictogramsDesc: "Un debuxo mostra que facer en cada fase.",
+        countSeconds: "Conta de segundos",
+        countSecondsDesc: "Un número indica canto queda de cada fase.",
+        lessMotion: "Menos movemento",
+        lessMotionDesc: "A figura non cambia de tamaño nin deixa ronsel.",
+        a11yAlways: "Sempre activo: cada fase distínguese por palabra, símbolo e cor; toda a figura é un botón; funciona con teclado (espazo) e con lector de pantalla."
     },
     cat: {
         inspire: "Inspira",
@@ -411,7 +481,30 @@ export const translations: Record<Language, AppTranslations> = {
         roundsTarget: "Rondes",
         roundsTargetHint: "La sessió s'atura sola en completar-les.",
         roundsFree: "Lliure",
-        roundsDone: "Rondes completades"
+        roundsDone: "Rondes completades",
+        settings: "Ajustos",
+        accessibility: "Accessibilitat",
+        tapToStart: "Toca la figura per començar",
+        changeBreathing: "Canviar respiració",
+        a11yVision: "Visió",
+        a11yHearing: "Audició",
+        a11yUnderstanding: "Comprensió",
+        a11yMotion: "Moviment",
+        highContrast: "Alt contrast",
+        highContrastDesc: "Fons negre, traços gruixuts i colors vius.",
+        largeText: "Text gran",
+        largeTextDesc: "Paraules, números i botons més grans.",
+        voiceDesc: "Una veu diu cada fase.",
+        visualCue: "Avís visual",
+        visualCueDesc: "La pantalla s'il·lumina a cada canvi de fase, com a alternativa al so.",
+        vibrationDesc: "El dispositiu vibra de manera diferent a cada fase.",
+        soundDesc: "Un to suau marca cada fase.",
+        pictogramsDesc: "Un dibuix mostra què cal fer a cada fase.",
+        countSeconds: "Compte de segons",
+        countSecondsDesc: "Un número indica quant queda de cada fase.",
+        lessMotion: "Menys moviment",
+        lessMotionDesc: "La figura no canvia de mida ni deixa estela.",
+        a11yAlways: "Sempre actiu: cada fase es distingeix per paraula, símbol i color; tota la figura és un botó; funciona amb teclat (espai) i amb lector de pantalla."
     },
     eu: {
         inspire: "Arnasa hartu",
@@ -508,7 +601,30 @@ export const translations: Record<Language, AppTranslations> = {
         roundsTarget: "Txandak",
         roundsTargetHint: "Saioa bakarrik gelditzen da osatzean.",
         roundsFree: "Askea",
-        roundsDone: "Osatutako txandak"
+        roundsDone: "Osatutako txandak",
+        settings: "Ezarpenak",
+        accessibility: "Irisgarritasuna",
+        tapToStart: "Ukitu irudia hasteko",
+        changeBreathing: "Aldatu arnasketa",
+        a11yVision: "Ikusmena",
+        a11yHearing: "Entzumena",
+        a11yUnderstanding: "Ulermena",
+        a11yMotion: "Mugimendua",
+        highContrast: "Kontraste handia",
+        highContrastDesc: "Hondo beltza, marra lodiak eta kolore biziak.",
+        largeText: "Testu handia",
+        largeTextDesc: "Hitz, zenbaki eta botoi handiagoak.",
+        voiceDesc: "Ahots batek fase bakoitza esaten du.",
+        visualCue: "Ikusizko abisua",
+        visualCueDesc: "Pantaila argitu egiten da fase aldaketa bakoitzean, soinuaren ordez.",
+        vibrationDesc: "Gailuak modu desberdinean dardara egiten du fase bakoitzean.",
+        soundDesc: "Tonu leun batek fase bakoitza markatzen du.",
+        pictogramsDesc: "Marrazki batek fase bakoitzean zer egin erakusten du.",
+        countSeconds: "Segundoen kontaketa",
+        countSecondsDesc: "Zenbaki batek fase bakoitzean zenbat geratzen den adierazten du.",
+        lessMotion: "Mugimendu gutxiago",
+        lessMotionDesc: "Irudiak ez du tamainaz aldatzen, ezta arrastorik uzten ere.",
+        a11yAlways: "Beti aktibo: fase bakoitza hitzez, ikurrez eta kolorez bereizten da; irudi osoa botoi bat da; teklatuarekin (zuriunea) eta pantaila-irakurgailuarekin dabil."
     },
     en: {
         inspire: "Inhale",
@@ -605,7 +721,30 @@ export const translations: Record<Language, AppTranslations> = {
         roundsTarget: "Rounds",
         roundsTargetHint: "The session stops on its own once completed.",
         roundsFree: "Open",
-        roundsDone: "Rounds completed"
+        roundsDone: "Rounds completed",
+        settings: "Settings",
+        accessibility: "Accessibility",
+        tapToStart: "Tap the shape to start",
+        changeBreathing: "Change breathing",
+        a11yVision: "Vision",
+        a11yHearing: "Hearing",
+        a11yUnderstanding: "Understanding",
+        a11yMotion: "Motion",
+        highContrast: "High contrast",
+        highContrastDesc: "Black background, thick lines and vivid colours.",
+        largeText: "Large text",
+        largeTextDesc: "Bigger words, numbers and buttons.",
+        voiceDesc: "A voice says each phase.",
+        visualCue: "Visual cue",
+        visualCueDesc: "The screen lights up at every phase change, as an alternative to sound.",
+        vibrationDesc: "The device vibrates differently for each phase.",
+        soundDesc: "A soft tone marks each phase.",
+        pictogramsDesc: "A picture shows what to do in each phase.",
+        countSeconds: "Seconds count",
+        countSecondsDesc: "A number shows how long is left in each phase.",
+        lessMotion: "Less motion",
+        lessMotionDesc: "The shape does not change size or leave a trail.",
+        a11yAlways: "Always on: each phase is told apart by word, symbol and colour; the whole shape is a button; it works with a keyboard (space) and with a screen reader."
     },
     zh: {
         inspire: "吸气",
@@ -702,6 +841,29 @@ export const translations: Record<Language, AppTranslations> = {
         roundsTarget: "轮数",
         roundsTargetHint: "完成后练习会自动停止。",
         roundsFree: "不限",
-        roundsDone: "已完成轮数"
+        roundsDone: "已完成轮数",
+        settings: "设置",
+        accessibility: "无障碍",
+        tapToStart: "点击图形开始",
+        changeBreathing: "更换呼吸方式",
+        a11yVision: "视觉",
+        a11yHearing: "听觉",
+        a11yUnderstanding: "理解",
+        a11yMotion: "动态",
+        highContrast: "高对比度",
+        highContrastDesc: "黑色背景、粗线条和鲜明色彩。",
+        largeText: "大字体",
+        largeTextDesc: "文字、数字和按钮更大。",
+        voiceDesc: "语音读出每个阶段。",
+        visualCue: "视觉提示",
+        visualCueDesc: "每次切换阶段时屏幕会亮起，可代替声音。",
+        vibrationDesc: "每个阶段设备以不同方式振动。",
+        soundDesc: "柔和的提示音标记每个阶段。",
+        pictogramsDesc: "图片显示每个阶段该做什么。",
+        countSeconds: "秒数倒计时",
+        countSecondsDesc: "数字显示每个阶段还剩多少秒。",
+        lessMotion: "减少动态效果",
+        lessMotionDesc: "图形不会改变大小，也不留拖尾。",
+        a11yAlways: "始终开启：每个阶段都以文字、符号和颜色区分；整个图形就是按钮；支持键盘（空格键）和屏幕阅读器。"
     }
 };

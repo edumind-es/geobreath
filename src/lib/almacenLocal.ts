@@ -33,6 +33,31 @@ export interface PatronGuardado {
     pasos: PhaseStep[];
 }
 
+/**
+ * Ajustes de accesibilidad. Cada uno responde a una necesidad concreta y
+ * ninguno es excluyente: se pueden combinar.
+ */
+export interface AjustesAccesibilidad {
+    /** Visión: fondo negro, trazos gruesos y colores de máximo contraste. */
+    altoContraste: boolean;
+    /** Visión: palabras, números y botones más grandes. */
+    textoGrande: boolean;
+    /** Audición: la pantalla se ilumina en cada cambio de fase, en lugar del sonido. */
+    avisoVisual: boolean;
+    /** Comprensión: un número indica los segundos que quedan de la fase. */
+    cuentaSegundos: boolean;
+    /** Movimiento: la figura no cambia de tamaño ni deja estela. */
+    menosMovimiento: boolean;
+}
+
+export const ACCESIBILIDAD_POR_DEFECTO: AjustesAccesibilidad = {
+    altoContraste: false,
+    textoGrande: false,
+    avisoVisual: false,
+    cuentaSegundos: false,
+    menosMovimiento: false,
+};
+
 export interface PreferenciasGeoBreath {
     lang: Language;
     sides: number;
@@ -49,6 +74,7 @@ export interface PreferenciasGeoBreath {
     patronesGuardados: PatronGuardado[];
     /** Modo aula: rondas objetivo. null = sesión abierta, sin tope. */
     objetivoRondas: number | null;
+    accesibilidad: AjustesAccesibilidad;
 }
 
 const IDIOMAS: readonly string[] = ["es", "gl", "cat", "eu", "en", "zh"];
@@ -170,6 +196,17 @@ export function leerPreferencias(): Partial<PreferenciasGeoBreath> {
         crudo.objetivoRondas <= RONDAS_MAX
     ) {
         prefs.objetivoRondas = Math.round(crudo.objetivoRondas);
+    }
+
+    // Accesibilidad: solo se da por leída si viene como objeto. Cada ajuste que
+    // falte o no sea booleano se queda en su valor por defecto.
+    if (esObjeto(crudo.accesibilidad)) {
+        const leida: AjustesAccesibilidad = { ...ACCESIBILIDAD_POR_DEFECTO };
+        for (const clave of Object.keys(ACCESIBILIDAD_POR_DEFECTO) as (keyof AjustesAccesibilidad)[]) {
+            const valor = booleano(crudo.accesibilidad[clave]);
+            if (valor !== undefined) leida[clave] = valor;
+        }
+        prefs.accesibilidad = leida;
     }
 
     return prefs;

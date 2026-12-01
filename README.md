@@ -8,7 +8,7 @@ Sitio: https://breath.edumind.es
 
 ## Qué hace, qué guarda y con qué se comunica
 
-- **Respiración (portada, para todo el mundo):** funciona entera en el navegador y sin conexión tras la primera visita (service worker). Guarda solo las preferencias (idioma, figura, segundos, apoyos, patrones con nombre, rondas) en `localStorage`; botón «Borrar mis datos». No contacta con ningún servidor al abrir.
+- **Respiración (portada, para todo el mundo):** funciona entera en el navegador y sin conexión tras la primera visita (service worker). Guarda solo las preferencias (idioma, figura, segundos, apoyos, ajustes de accesibilidad, patrones con nombre, rondas) en `localStorage`; botón «Borrar mis datos». No contacta con ningún servidor al abrir.
 - **Zona con cuenta EDUmind (`/app`, opcional, pensada para docentes):** inicio de sesión OpenID Connect (Authentik). Programas guiados, favoritos, historial y perfil (objetivo, franja horaria, meta semanal, notas). El perfil se guarda en un fichero JSON en el servidor, cifrado en reposo (AES-256-GCM, clave derivada de `AUTH_SECRET`). Si dejas vacías las variables `AUTH_*`, la app arranca sin esta zona.
 - **Modo empotrado:** `?embed=1` más `lados`, `segundos`, `patron`, `rondas` y `auto=1` en la URL, para pizarras y otras apps.
 - Detalle completo en [PRIVACIDAD.md](PRIVACIDAD.md). Material de terceros en [CREDITS.md](CREDITS.md). Cambios por versión en [CHANGELOG.md](CHANGELOG.md); por qué está hecho así en [DECISIONES.md](DECISIONES.md).

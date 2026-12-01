@@ -9,7 +9,7 @@ un perfil cifrado en el servidor de EDUmind.
 
 | Dato | Dónde | Cuánto tiempo |
 |---|---|---|
-| Idioma, figura, segundos por lado, apoyos activos (sonido, vibración, pictogramas, voz), patrones guardados con nombre libre, rondas objetivo | `localStorage`, clave `geobreath:preferencias:v1` (`src/lib/almacenLocal.ts`) | Hasta que pulses **Borrar mis datos** en el editor o borres los datos del sitio en el navegador |
+| Idioma, figura, segundos por lado, apoyos activos (sonido, vibración, pictogramas, voz), ajustes de accesibilidad (alto contraste, texto grande, aviso visual, cuenta de segundos, menos movimiento), patrones guardados con nombre libre, rondas objetivo | `localStorage`, clave `geobreath:preferencias:v1` (`src/lib/almacenLocal.ts`) | Hasta que pulses **Borrar mis datos** en el editor o borres los datos del sitio en el navegador |
 | Caché de la app para uso sin conexión (HTML, CSS, JS, pictogramas, logotipo) | Service worker (`src/app/sw/route.ts`) | Se renueva sola con cada versión; nunca cachea `/api/`, `/app/` ni `/sign-in` |
 
 No hay nombres de personas ni nada identificativo. No se piden permisos de

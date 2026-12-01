@@ -16,7 +16,7 @@ import { LogIn } from "lucide-react";
 import { LANGUAGE_OPTIONS } from "../lib/breathing";
 import type { BreathingSession } from "../hooks/useBreathingSession";
 
-// Tarjeta de marca + selector de idioma + acceso EDUmind
+// Tarjeta de marca + selector de idioma + acceso EDUmind (dentro de Ajustes)
 export default function BrandCard({ session }: { session: BreathingSession }) {
     const { t, lang, setLang } = session;
 
