@@ -109,6 +109,121 @@ select:focus-visible {
     color: #ece8dd;
 }
 
+/* Texto y botones que acompañan a la figura en reposo (sobre fondo noche) */
+.geo-texto {
+    color: #f4f1e8;
+}
+
+.geo-texto-2 {
+    color: #c9cbc2; /* ≥9:1 sobre el fondo del escenario */
+}
+
+.geo-boton-escena {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    padding: 0 0.85rem;
+    border: 1.5px solid rgba(236, 232, 221, 0.4);
+    border-radius: 9999px;
+    background: rgba(8, 20, 23, 0.55);
+    color: #f4f1e8;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.geo-boton-escena:hover {
+    border-color: #f4f1e8;
+    background: rgba(8, 20, 23, 0.85);
+}
+
+.geo-picto {
+    background: #f4f1e8;
+}
+
+/* Mientras se respira no hay nada que desplazar: solo existe la figura. */
+body[data-geo-respirando="true"] {
+    overflow: hidden;
+}
+
+/* ==========================================================================
+   ACCESIBILIDAD — ajustes elegidos en el panel «Accesibilidad».
+   El hook de sesión pone los atributos en <html>; aquí solo se leen.
+   ========================================================================== */
+
+/* Alto contraste: negro puro, blanco puro y filetes de tinta en los paneles */
+html[data-geo-contraste="alto"] {
+    --color-paper: #ffffff;
+    --color-paper-2: #ffffff;
+    --color-ink: #000000;
+    --color-ink-2: #000000;
+    --color-ink-3: #000000;
+    --color-rule: #000000;
+    --color-mental-deep: #003a52;
+    --lm-paper: #ffffff;
+    --lm-paper-2: #ffffff;
+    --lm-ink: #000000;
+    --lm-ink-2: #000000;
+    --lm-ink-3: #000000;
+    --lm-rule: #000000;
+}
+
+html[data-geo-contraste="alto"] .geo-stage {
+    background: #000000;
+    color: #ffffff;
+}
+
+html[data-geo-contraste="alto"] .geo-texto,
+html[data-geo-contraste="alto"] .geo-texto-2 {
+    color: #ffffff;
+}
+
+html[data-geo-contraste="alto"] .geo-boton-escena {
+    border: 2px solid #ffffff;
+    background: #000000;
+    color: #ffffff;
+}
+
+html[data-geo-contraste="alto"] .geo-picto {
+    background: #ffffff;
+    outline: 3px solid #ffffff;
+}
+
+/* Lo activado se invierte (blanco sobre negro): encendido y apagado no se
+   distinguen solo por un tinte suave. */
+html[data-geo-contraste="alto"] [role="dialog"] button[aria-pressed="true"] {
+    border-color: #000000;
+    background: #000000;
+    color: #ffffff;
+}
+
+html[data-geo-contraste="alto"] [role="dialog"] button[aria-pressed="true"] * {
+    background: transparent;
+    color: #ffffff;
+}
+
+html[data-geo-contraste="alto"] :is(a, button, input, select, textarea):focus-visible {
+    outline: 4px solid #000000;
+    outline-offset: 2px;
+}
+
+html[data-geo-contraste="alto"] .geo-stage :is(a, button):focus-visible {
+    outline-color: #ffe14d;
+}
+
+/* Texto grande: sube la base (todo lo medido en rem crece) y rescata las
+   etiquetas fijadas en píxeles, que si no se quedarían en 10-12 px. */
+html[data-geo-texto="grande"] {
+    font-size: 125%;
+}
+
+html[data-geo-texto="grande"] :is([class*="text-[10px]"], [class*="text-[11px]"], [class*="text-[12px]"]) {
+    font-size: 0.8rem;
+}
+
 /* ==========================================================================
    MODO EMBED (pizarra / iframe) — conservado del diseño anterior
    ========================================================================== */

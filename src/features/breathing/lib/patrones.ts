@@ -180,6 +180,22 @@ export function moverPaso(pasos: PhaseStep[], indice: number, direccion: -1 | 1)
  *  - 4-7-8: exhalación alargada respecto a la inspiración.
  *  - Suspiro fisiológico: doble inspiración + exhalación larga (Balban et al.,
  *    Cell Reports Medicine, 2023).
+ *  - Coherencia 5-5: seis respiraciones por minuto, el ritmo del metaanálisis
+ *    de Laborde et al. (2022, 223 estudios) y de You et al. (2021).
+ *  - Exhalación larga 4-6: seis por minuto con la exhalación más larga que la
+ *    inspiración (Lin et al., 2014; Van Diest et al., 2014; Laborde et al., 2021).
+ *  - Exhalación doble 3-6: proporción 1:2 sin retenciones (Bae et al., 2021).
+ *    Los segundos concretos son una adaptación a un ciclo corto para el aula;
+ *    el estudio fija la proporción, no los tiempos.
+ *
+ *  - Flor y vela 3-5: cuatro respiraciones lentas para pequeños (Obradović et
+ *    al., 2021). El estudio no publica los segundos: 3-5 es decisión docente.
+ *
+ * Van en el orden en que se ofrecen en la lista «Elegir respiración»: primero
+ * las de ritmo lento sin retenciones, que son las mejor respaldadas, y al
+ * final las que llevan retención o doble inspiración.
+ *
+ * Referencias completas, con DOI y límites de cada estudio, en EVIDENCIA.md.
  *
  * Ninguno lleva retenciones por encima del umbral de aviso, así que todos son
  * seguros de proponer en el aula tal cual.
@@ -187,12 +203,37 @@ export function moverPaso(pasos: PhaseStep[], indice: number, direccion: -1 | 1)
 export interface PatronGuia {
     id: string;
     /** Clave de i18n del nombre y de la descripción. */
-    nombreKey: "patternResonance" | "patternBox" | "pattern478" | "patternSigh";
-    descKey: "patternResonanceDesc" | "patternBoxDesc" | "pattern478Desc" | "patternSighDesc";
+    nombreKey:
+        | "patternResonance"
+        | "patternBox"
+        | "pattern478"
+        | "patternSigh"
+        | "patternCoherence"
+        | "patternLongExhale"
+        | "patternDoubleExhale"
+        | "patternFlowerCandle";
+    descKey:
+        | "patternResonanceDesc"
+        | "patternBoxDesc"
+        | "pattern478Desc"
+        | "patternSighDesc"
+        | "patternCoherenceDesc"
+        | "patternLongExhaleDesc"
+        | "patternDoubleExhaleDesc"
+        | "patternFlowerCandleDesc";
     pasos: PhaseStep[];
 }
 
 export const PATRONES_GUIA: PatronGuia[] = [
+    {
+        id: "coherencia",
+        nombreKey: "patternCoherence",
+        descKey: "patternCoherenceDesc",
+        pasos: [
+            { phase: "I", seconds: 5 },
+            { phase: "E", seconds: 5 },
+        ],
+    },
     {
         id: "resonancia",
         nombreKey: "patternResonance",
@@ -200,6 +241,33 @@ export const PATRONES_GUIA: PatronGuia[] = [
         pasos: [
             { phase: "I", seconds: 5.5 },
             { phase: "E", seconds: 5.5 },
+        ],
+    },
+    {
+        id: "exhalacion-larga",
+        nombreKey: "patternLongExhale",
+        descKey: "patternLongExhaleDesc",
+        pasos: [
+            { phase: "I", seconds: 4 },
+            { phase: "E", seconds: 6 },
+        ],
+    },
+    {
+        id: "exhalacion-doble",
+        nombreKey: "patternDoubleExhale",
+        descKey: "patternDoubleExhaleDesc",
+        pasos: [
+            { phase: "I", seconds: 3 },
+            { phase: "E", seconds: 6 },
+        ],
+    },
+    {
+        id: "flor-y-vela",
+        nombreKey: "patternFlowerCandle",
+        descKey: "patternFlowerCandleDesc",
+        pasos: [
+            { phase: "I", seconds: 3 },
+            { phase: "E", seconds: 5 },
         ],
     },
     {

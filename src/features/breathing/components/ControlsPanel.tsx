@@ -10,11 +10,10 @@
 
 "use client";
 
-import { Circle, Hexagon, MessageSquare, Pause, Play, Smartphone, Square, Triangle, Volume2, VolumeX, Wind } from "lucide-react";
+import { Circle, Hexagon, Square, Triangle } from "lucide-react";
 import { RONDAS_MAX, RONDAS_MIN } from "@/lib/almacenLocal";
 import { SHAPE_VALUES, shapeLabel, type ShapeValue } from "../lib/breathing";
 import type { BreathingSession } from "../hooks/useBreathingSession";
-import ToggleControl from "./ToggleControl";
 import EditorTiempos from "./EditorTiempos";
 
 function ShapeIcon({ value }: { value: ShapeValue }) {
@@ -25,9 +24,10 @@ function ShapeIcon({ value }: { value: ShapeValue }) {
     return <Hexagon size={18} />;
 }
 
-// Panel de configuración: forma, ritmo y apoyos sensoriales
+// Panel de configuración: forma, ritmo y rondas. Los apoyos sensoriales viven
+// en AccesibilidadPanel, agrupados por necesidad.
 export default function ControlsPanel({ session }: { session: BreathingSession }) {
-    const { t, sides, seconds, objetivoRondas, cambiarObjetivoRondas, sound, vibe, tts, showPictos, isPlaying, activeShapeLabel, handleShapeChange, setSeconds, adjustSeconds, setSound, setVibe, setTts, setShowPictos, togglePlaying } = session;
+    const { t, sides, seconds, objetivoRondas, cambiarObjetivoRondas, activeShapeLabel, handleShapeChange, setSeconds, adjustSeconds } = session;
 
     return (
         <section className="rounded-2xl border border-rule bg-paper-2 p-5">
@@ -83,17 +83,6 @@ export default function ControlsPanel({ session }: { session: BreathingSession }
             {/* Tiempos por fase: personalización fina del ciclo */}
             <EditorTiempos session={session} />
 
-            {/* Apoyos sensoriales */}
-            <div className="mt-6">
-                <div className="mb-3 font-mono text-[11px] uppercase tracking-[0.16em] text-ink-2">{t.feedback}</div>
-                <div className="grid gap-3 sm:grid-cols-2">
-                    <ToggleControl active={sound} activeIcon={<Volume2 size={18} />} inactiveIcon={<VolumeX size={18} />} label={t.sound} onClick={() => setSound((value) => !value)} />
-                    <ToggleControl active={vibe} activeIcon={<Smartphone size={18} />} label={t.vibration} onClick={() => setVibe((value) => !value)} />
-                    <ToggleControl active={showPictos} activeIcon={<Wind size={18} />} label={t.pictograms} onClick={() => setShowPictos((value) => !value)} />
-                    <ToggleControl active={tts} activeIcon={<MessageSquare size={18} />} label={t.voice} onClick={() => setTts((value) => !value)} />
-                </div>
-            </div>
-
             {/* Modo aula: rondas objetivo */}
             <div className="mt-6">
                 <div className="mb-2 flex items-center justify-between gap-4">
@@ -135,11 +124,6 @@ export default function ControlsPanel({ session }: { session: BreathingSession }
                     ) : null}
                 </div>
             </div>
-
-            <button type="button" onClick={togglePlaying} className="lm-btn mt-6 h-14 w-full text-base">
-                {isPlaying ? <Pause size={20} /> : <Play size={20} />}
-                {isPlaying ? t.pause : t.start}
-            </button>
         </section>
     );
 }

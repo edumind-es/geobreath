@@ -11,150 +11,141 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
-import { HelpCircle, LogIn, Maximize, Minimize, Pause, Play, Wind } from "lucide-react";
+import { Accessibility, ChevronUp, HelpCircle, Settings } from "lucide-react";
 import BreathingStage from "@/components/BreathingStage";
+import { formatTime } from "../lib/breathing";
 import type { BreathingSession } from "../hooks/useBreathingSession";
 
 interface BreathingPanelProps {
     session: BreathingSession;
 }
 
-// Panel principal: cabecera en papel + escenario de respiración en modo noche.
+// Pantalla única: la figura lo ocupa todo y es el único control para respirar.
+// En reposo la acompañan una barra mínima arriba (accesibilidad, ayuda,
+// ajustes) y una etiqueta abajo (qué respiración está elegida). Al empezar,
+// ambas desaparecen y solo queda la figura.
 export default function BreathingPanel({ session }: BreathingPanelProps) {
     const {
         t,
         embedded,
-        focusMode,
+        panelForzado,
         isPlaying,
         seconds,
         pattern,
         ladosEfectivos,
-        activeShapeLabel,
-        activeSupportCount,
         activePhaseLabel,
         activePictogram,
         showPictos,
+        accesibilidad,
+        sessionTime,
         cycles,
-        challengeGoal,
-        progress,
+        objetivoRondas,
+        nombreRespiracion,
+        tiemposRespiracion,
         togglePlaying,
-        setFocusMode,
+        setPanelAbierto,
         setShowFaq,
         handleCycle,
         setCurrentPhase,
     } = session;
 
+    // Empotrado en la pizarra, los ajustes solo se ofrecen si se pidió `panel=1`.
+    const conAjustes = !embedded || panelForzado;
+    const rondasHechas = objetivoRondas !== null && cycles >= objetivoRondas;
+
+    // Las barras conservan su hueco al ocultarse: así la figura no salta.
+    const barra = `relative z-20 transition-opacity duration-500 ${isPlaying ? "pointer-events-none opacity-0" : "opacity-100"}`;
+
+    // Con rondas fijadas (un programa, o el modo aula) se enseña el avance.
+    const cuentaCiclos = objetivoRondas !== null ? `${cycles}/${objetivoRondas}` : `${cycles}`;
+    const resumen =
+        sessionTime > 0
+            ? `${rondasHechas ? `${t.roundsDone} · ` : ""}${formatTime(sessionTime)} · ${cuentaCiclos} ${t.cycles.toLowerCase()}`
+            : t.tapToStart;
+
+    // «Coherencia 5-5» ya dice sus tiempos: no se repiten al lado.
+    const tiemposVisibles = nombreRespiracion.includes(tiemposRespiracion) ? "" : tiemposRespiracion;
+
     return (
-        <div className="flex flex-1 flex-col overflow-hidden rounded-2xl border-2 border-rule-strong bg-paper-2 shadow-[0_20px_60px_rgba(28,26,22,0.10)]">
-            {/* Cabecera (papel) */}
-            <header className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-rule-strong px-4 py-3 md:px-5">
-                <div className="min-w-0">
-                    <h1 className="font-display text-2xl font-bold tracking-tight text-ink md:text-3xl">GeoBreath</h1>
-                    <p className="mt-1 font-mono text-[12px] uppercase tracking-[0.08em] text-ink-2">
-                        {activeShapeLabel} · {seconds.toFixed(1)} s · {activeSupportCount}/4 apoyos
-                    </p>
-                </div>
-
+        <section
+            data-lm-theme="noche"
+            className={`geo-stage flex flex-col ${isPlaying ? "fixed inset-0 z-40" : "relative h-[calc(100dvh-7px)]"}`}
+        >
+            {/* Barra superior */}
+            <div className={`${barra} flex items-center justify-between gap-3 px-4 py-3`} inert={isPlaying}>
+                <h1 className="geo-texto font-display text-xl font-bold tracking-tight">GeoBreath</h1>
                 <div className="flex items-center gap-2">
-                    {!embedded ? (
-                        <Link href="/app" className="lm-btn-ghost h-11" aria-label="Acceso EDUmind" title="Acceso EDUmind">
-                            <LogIn size={18} />
-                            <span className="hidden xl:inline">Acceso</span>
-                        </Link>
-                    ) : null}
-
-                    <button type="button" onClick={togglePlaying} className="lm-btn h-11 min-w-[8.5rem]" aria-label={isPlaying ? t.pause : t.start}>
-                        {isPlaying ? <Pause size={18} /> : <Play size={18} />}
-                        <span>{isPlaying ? t.pause : t.start}</span>
+                    <button type="button" onClick={() => setPanelAbierto("accesibilidad")} className="geo-boton-escena" aria-label={t.accessibility} title={t.accessibility}>
+                        <Accessibility size={20} aria-hidden="true" />
+                        <span className="hidden sm:inline">{t.accessibility}</span>
                     </button>
-
-                    <button type="button" onClick={() => setShowFaq(true)} className="lm-btn-ghost h-11 w-11 !p-0" aria-label={t.help} title={t.help}>
-                        <HelpCircle size={18} />
+                    <button type="button" onClick={() => setShowFaq(true)} className="geo-boton-escena" aria-label={t.help} title={t.help}>
+                        <HelpCircle size={20} aria-hidden="true" />
                     </button>
-
-                    {!embedded ? (
-                        <button
-                            type="button"
-                            onClick={() => setFocusMode((value) => !value)}
-                            className="lm-btn-ghost h-11 w-11 !p-0"
-                            aria-label={focusMode ? t.exitFocusMode : t.focusMode}
-                            title={focusMode ? t.exitFocusMode : t.focusMode}
-                        >
-                            {focusMode ? <Minimize size={18} /> : <Maximize size={18} />}
+                    {conAjustes ? (
+                        <button type="button" onClick={() => setPanelAbierto("ajustes")} className="geo-boton-escena" aria-label={t.settings} title={t.settings}>
+                            <Settings size={20} aria-hidden="true" />
                         </button>
                     ) : null}
                 </div>
-            </header>
+            </div>
 
-            {/* Escenario (modo noche) con sus overlays */}
-            <div className={`relative flex flex-1 items-stretch justify-center ${embedded ? "min-h-[340px]" : "min-h-[540px] md:min-h-[620px]"}`}>
-                {/* Indicador de fase */}
-                <div className="pointer-events-none absolute left-4 top-4 z-20 flex max-w-[70%] items-center gap-3 rounded-xl border border-white/10 bg-[rgba(8,20,23,0.78)] px-4 py-3 backdrop-blur-md">
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-white/[0.06] text-[#8cc26a]">
-                        <Wind size={22} />
-                    </div>
-                    <div className="min-w-0">
-                        <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-white/55">{t.currentPhase}</p>
-                        <p className="text-2xl font-semibold leading-tight text-[#f4f1e8]">{activePhaseLabel}</p>
-                    </div>
-                </div>
-
-                {/* Medidor de reto */}
-                <div className="pointer-events-none absolute right-4 top-4 z-20 hidden w-64 rounded-xl border border-white/10 bg-[rgba(8,20,23,0.78)] p-4 backdrop-blur-md sm:block">
-                    <div className="flex items-center justify-between gap-3">
-                        <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-white/55">
-                            {t.challenge} {ladosEfectivos} {t.sides}
-                        </p>
-                        <p className="text-sm font-semibold text-white/90">
-                            {cycles} / {challengeGoal}
-                        </p>
-                    </div>
-                    <div className="mt-3 h-1.5 rounded-full bg-white/10" aria-hidden="true">
-                        <div className="h-full rounded-full bg-[#6aa3bf] transition-all duration-500" style={{ width: `${progress}%` }} />
-                    </div>
-                </div>
-
-                {/* Pictogramas */}
-                {showPictos ? (
-                    <div className="pointer-events-none absolute inset-x-4 bottom-4 z-20 flex items-center gap-3 rounded-xl border border-white/10 bg-[rgba(8,20,23,0.8)] p-3 backdrop-blur-md md:right-auto">
-                        <Image src={activePictogram} alt="" width={86} height={86} className="h-16 w-16 rounded-lg object-contain" aria-hidden="true" />
-                        <div>
-                            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-white/50">{t.pictograms}</p>
-                            <p className="text-lg font-semibold text-[#f4f1e8]">{activePhaseLabel}</p>
-                        </div>
-                    </div>
-                ) : null}
-
-                {/* Anuncio de fase para lectores de pantalla: sin esto, quien no ve
-                    la figura no sabe cuándo inspirar. */}
-                <p className="sr-only" role="status" aria-live="polite">
-                    {activePhaseLabel}
-                </p>
-
+            {/* La figura: ocupa todo el espacio y es el botón de empezar/pausar */}
+            <div className="relative min-h-0 flex-1">
                 <BreathingStage
                     key={ladosEfectivos}
+                    variante="pleno"
                     n={ladosEfectivos}
                     secPerPhase={seconds}
                     pattern={pattern}
                     isPlaying={isPlaying}
+                    onToggle={togglePlaying}
+                    etiquetaToggle={isPlaying ? t.pause : t.start}
                     onCycleComplete={handleCycle}
                     onPhaseChange={setCurrentPhase}
                     translations={{ inspire: t.inspire, exhale: t.exhale, hold: t.hold }}
+                    altoContraste={accesibilidad.altoContraste}
+                    textoGrande={accesibilidad.textoGrande}
+                    avisoVisual={accesibilidad.avisoVisual}
+                    cuentaSegundos={accesibilidad.cuentaSegundos}
+                    menosMovimiento={accesibilidad.menosMovimiento}
                 />
+
+                {/* Pictograma de la fase (apoyo de comprensión, opcional) */}
+                {showPictos ? (
+                    <div className="geo-picto pointer-events-none absolute bottom-2 left-3 z-10 rounded-xl p-2">
+                        <Image src={activePictogram} alt="" width={96} height={96} className="h-20 w-20 object-contain" aria-hidden="true" />
+                    </div>
+                ) : null}
             </div>
 
-            {/* CTA en móvil */}
-            <div className="flex items-center justify-center border-t-2 border-rule-strong px-4 py-3 md:hidden">
-                <button type="button" onClick={togglePlaying} className="lm-btn h-14 min-w-[11rem] text-base" aria-label={isPlaying ? t.pause : t.start}>
-                    {isPlaying ? <Pause size={20} /> : <Play size={20} />}
-                    {isPlaying ? t.pause : t.start}
-                </button>
+            {/* Barra inferior: resumen y respiración elegida */}
+            <div className={`${barra} flex flex-col items-center gap-2 px-4 pb-5 pt-1`} inert={isPlaying}>
+                <p className="geo-texto-2 text-center text-sm">{resumen}</p>
+                {conAjustes ? (
+                    <button
+                        type="button"
+                        onClick={() => setPanelAbierto("respiracion")}
+                        className="geo-boton-escena"
+                        aria-label={`${t.changeBreathing}: ${nombreRespiracion}${tiemposVisibles ? `, ${tiemposVisibles}` : ""}`}
+                    >
+                        <span>{nombreRespiracion}</span>
+                        {tiemposVisibles ? <span className="font-mono text-[0.85em] opacity-90">{tiemposVisibles}</span> : null}
+                        <ChevronUp size={18} aria-hidden="true" />
+                    </button>
+                ) : (
+                    <p className="geo-texto text-sm font-semibold">
+                        {nombreRespiracion}
+                        {tiemposVisibles ? <span className="font-mono"> · {tiemposVisibles}</span> : null}
+                    </p>
+                )}
             </div>
 
-            <p className="sr-only" aria-live="polite">
-                {t.currentPhase}: {activePhaseLabel}
+            {/* Anuncio de fase para lectores de pantalla: sin esto, quien no ve
+                la figura no sabe cuándo inspirar. */}
+            <p className="sr-only" role="status" aria-live="polite">
+                {isPlaying ? activePhaseLabel : ""}
             </p>
-        </div>
+        </section>
     );
 }

@@ -20,40 +20,41 @@
 
 import { useBreathingSession } from "@/features/breathing/hooks/useBreathingSession";
 import BreathingPanel from "@/features/breathing/components/BreathingPanel";
-import SessionStats from "@/features/breathing/components/SessionStats";
+import PanelLateral from "@/features/breathing/components/PanelLateral";
+import AccesibilidadPanel from "@/features/breathing/components/AccesibilidadPanel";
 import BrandCard from "@/features/breathing/components/BrandCard";
 import ControlsPanel from "@/features/breathing/components/ControlsPanel";
-import PresetsCard from "@/features/breathing/components/PresetsCard";
+import SelectorRespiracion from "@/features/breathing/components/SelectorRespiracion";
 import FaqDialog from "@/features/breathing/components/FaqDialog";
 
+// La portada es la figura y nada más. Ajustes, accesibilidad y ayuda se abren
+// por encima cuando se piden y desaparecen al cerrarse.
 export default function Home() {
     const session = useBreathingSession();
-    const { embedded, focusMode, compactMode, showFaq, t, setShowFaq } = session;
-
-    // Empotrado se ocupa todo el ancho; la columna de controles aparece salvo
-    // en modo compacto (empotrado sin `panel=1`, o en modo foco).
-    const clasesRejilla = [
-        embedded ? "geobreath-embed" : "",
-        compactMode ? "" : "lg:grid-cols-[minmax(0,1fr)_390px]",
-    ].filter(Boolean).join(" ");
+    const { panelAbierto, showFaq, t, setPanelAbierto, setShowFaq } = session;
+    const cerrarPanel = () => setPanelAbierto(null);
 
     return (
-        <main className={`mx-auto grid max-w-[1500px] gap-5 px-4 py-5 md:px-6 ${clasesRejilla}`}>
-            <section
-                className={`order-1 flex flex-col gap-4 ${
-                    focusMode ? "fixed inset-4 z-50" : compactMode ? "min-h-screen" : "lg:sticky lg:top-5 lg:h-[calc(100dvh-2.5rem)]"
-                }`}
-            >
-                <BreathingPanel session={session} />
-                {!compactMode ? <SessionStats session={session} /> : null}
-            </section>
+        <main>
+            <BreathingPanel session={session} />
 
-            {!compactMode ? (
-                <aside className="order-2 flex flex-col gap-4">
-                    <BrandCard session={session} />
+            {panelAbierto === "accesibilidad" ? (
+                <PanelLateral titulo={t.accessibility} etiquetaCerrar={t.close} onClose={cerrarPanel}>
+                    <AccesibilidadPanel session={session} />
+                </PanelLateral>
+            ) : null}
+
+            {panelAbierto === "respiracion" ? (
+                <PanelLateral titulo={t.chooseBreathing} etiquetaCerrar={t.close} onClose={cerrarPanel}>
+                    <SelectorRespiracion session={session} />
+                </PanelLateral>
+            ) : null}
+
+            {panelAbierto === "ajustes" ? (
+                <PanelLateral titulo={t.settings} etiquetaCerrar={t.close} onClose={cerrarPanel}>
                     <ControlsPanel session={session} />
-                    <PresetsCard session={session} />
-                </aside>
+                    <BrandCard session={session} />
+                </PanelLateral>
             ) : null}
 
             {showFaq ? <FaqDialog t={t} onClose={() => setShowFaq(false)} /> : null}

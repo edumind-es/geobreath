@@ -27,6 +27,7 @@ import {
     tiemposDeFigura,
     PATRONES_GUIA,
 } from "@/features/breathing/lib/patrones";
+import { minutosPrograma, PROGRAMAS } from "@/features/breathing/lib/programas";
 import { MAX_PASOS } from "@/lib/almacenLocal";
 
 describe("acotarSegundos", () => {
@@ -243,8 +244,80 @@ describe("patrones con respaldo", () => {
         expect(exhalacion.seconds).toBeGreaterThan(inspiracion);
     });
 
+    it("coherencia y exhalación larga van a seis respiraciones por minuto", () => {
+        for (const id of ["coherencia", "exhalacion-larga"]) {
+            const guia = PATRONES_GUIA.find((entrada) => entrada.id === id)!;
+            expect(60 / duracionCiclo(guia.pasos)).toBe(6);
+        }
+    });
+
+    it("las exhalaciones alargadas no llevan retención y exhalan más de lo que inspiran", () => {
+        for (const id of ["exhalacion-larga", "exhalacion-doble"]) {
+            const guia = PATRONES_GUIA.find((entrada) => entrada.id === id)!;
+            expect(guia.pasos.some((paso) => paso.phase === "H")).toBe(false);
+            const [inspira, exhala] = guia.pasos;
+            expect(exhala.seconds).toBeGreaterThan(inspira.seconds);
+        }
+    });
+
+    it("la exhalación doble guarda la proporción 1:2", () => {
+        const doble = PATRONES_GUIA.find((guia) => guia.id === "exhalacion-doble")!;
+        expect(doble.pasos[1].seconds).toBe(doble.pasos[0].seconds * 2);
+    });
+
+    it("flor y vela es un ciclo corto sin retención, apto para pequeños", () => {
+        const flor = PATRONES_GUIA.find((guia) => guia.id === "flor-y-vela")!;
+        expect(flor.pasos.some((paso) => paso.phase === "H")).toBe(false);
+        expect(duracionCiclo(flor.pasos)).toBeLessThan(10);
+        expect(flor.pasos[1].seconds).toBeGreaterThan(flor.pasos[0].seconds);
+    });
+
     it("tienen identificadores únicos", () => {
         const ids = PATRONES_GUIA.map((guia) => guia.id);
         expect(new Set(ids).size).toBe(ids.length);
+    });
+});
+
+describe("programas", () => {
+    it("todos caben en los límites del editor y no llevan retención larga", () => {
+        for (const programa of PROGRAMAS) {
+            expect(programa.pasos.length).toBeGreaterThanOrEqual(2);
+            expect(tieneRetencionLarga(programa.pasos)).toBe(false);
+            for (const paso of programa.pasos) {
+                expect(acotarSegundos(paso.seconds)).toBe(paso.seconds);
+            }
+        }
+    });
+
+    it("tienen identificadores únicos y rondas dentro del modo aula", () => {
+        const ids = PROGRAMAS.map((programa) => programa.id);
+        expect(new Set(ids).size).toBe(ids.length);
+        for (const programa of PROGRAMAS) {
+            expect(programa.rondas).toBeGreaterThanOrEqual(1);
+            expect(programa.rondas).toBeLessThanOrEqual(99);
+        }
+    });
+
+    it("tienen título y resumen en los seis idiomas", () => {
+        for (const programa of PROGRAMAS) {
+            for (const idioma of ["es", "gl", "cat", "eu", "en", "zh"] as const) {
+                expect(programa.textos[idioma].titulo.length).toBeGreaterThan(0);
+                expect(programa.textos[idioma].resumen.length).toBeGreaterThan(0);
+            }
+        }
+    });
+
+    it("la duración anunciada sale de los tiempos reales", () => {
+        const minutos = Object.fromEntries(PROGRAMAS.map((programa) => [programa.id, minutosPrograma(programa)]));
+        expect(minutos["coherencia-cardiaca"]).toBe(5);
+        expect(minutos["antes-de-dormir"]).toBe(15);
+        expect(minutos["flor-y-vela"]).toBe(3);
+    });
+
+    it("no hay dos programas con el mismo ciclo y las mismas rondas", () => {
+        const firmas = PROGRAMAS.map(
+            (programa) => `${programa.rondas}|${programa.pasos.map((paso) => `${paso.phase}${paso.seconds}`).join("-")}`,
+        );
+        expect(new Set(firmas).size).toBe(firmas.length);
     });
 });

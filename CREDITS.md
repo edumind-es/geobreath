@@ -39,7 +39,6 @@ llamadas a Google en tiempo de uso.
 | Paquete | Licencia | Para qué |
 |---|---|---|
 | next, react, react-dom | MIT | Framework y renderizado |
-| next-auth | ISC | Inicio de sesión OIDC (opcional) |
 | framer-motion | MIT | Animación de la figura |
 | lucide-react | ISC | Iconos |
 | tailwindcss | MIT | Utilidades CSS |
@@ -51,6 +50,9 @@ Balban, M. Y., Neri, E., Kogon, M. M., Weed, L., Nouriani, B., Jo, B., Holl, G.,
 Zeitzer, J. M., Spiegel, D., & Huberman, A. D. (2023). Brief structured respiration
 practices enhance mood and reduce physiological arousal. *Cell Reports Medicine*,
 4(1), 100895. https://doi.org/10.1016/j.xcrm.2022.100895
+
+El resto de estudios que respaldan los patrones y programas, con sus DOI y
+sus límites, están en [EVIDENCIA.md](EVIDENCIA.md).
 
 ## Propio
 
