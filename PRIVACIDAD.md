@@ -24,9 +24,11 @@ en la versión 2.0.3 (antes se cargaba en todas las páginas, sin cookies y
 respetando *Do Not Track*).
 
 Hasta la versión 2.0.3 existió una zona opcional con cuenta EDUmind (`/app`)
-que guardaba un perfil cifrado en el servidor. Se ha retirado del código. Si
-la usaste en breath.edumind.es y quieres confirmar la supresión de aquellos
-datos, escribe a contacto@edumind.es.
+que guardaba un perfil cifrado en el servidor. Se ha retirado del código, y
+el fichero con aquellos perfiles se eliminó del servidor de breath.edumind.es
+el 1 de diciembre de 2026. La cuenta EDUmind en sí no la gestiona GeoBreath:
+si la usaste aquí y quieres que también se suprima, o tienes cualquier duda
+sobre aquellos datos, escribe a contacto@edumind.es.
 
 ## Con qué se comunica la app
 
