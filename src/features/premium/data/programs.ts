@@ -43,7 +43,7 @@ export interface PremiumProgram {
 
 // Biblioteca de programas basados en evidencia (tiempos reales por fase).
 // Se reutilizan 5 slugs previos para no huérfanar favoritos/historial + 2 nuevos.
-// «antes-de-dormir» y «exhalacion-doble» se añaden con sus estudios en EVIDENCIA.md.
+// «antes-de-dormir», «exhalacion-doble» y «flor-y-vela» se añaden con sus estudios en EVIDENCIA.md.
 export const premiumPrograms: PremiumProgram[] = [
     {
         slug: "coherencia-cardiaca",
@@ -220,6 +220,29 @@ export const premiumPrograms: PremiumProgram[] = [
             pattern: [
                 { phase: "I", seconds: 3 },
                 { phase: "E", seconds: 6 },
+            ],
+        },
+    },
+    {
+        // Obradović et al. (2021): cuatro respiraciones lentas guiadas («oler la
+        // flor, soplar la vela») bajan la activación en niñas y niños de unos
+        // siete años. El estudio no publica los segundos: 3-5 es decisión
+        // docente. 24 ciclos = seis tandas de cuatro ≈ 3 min. Ver EVIDENCIA.md.
+        slug: "flor-y-vela",
+        title: "Flor y vela",
+        summary: "Para los más pequeños: huele la flor (3 s) y sopla la vela despacito (5 s). Seis tandas de cuatro respiraciones lentas, sin aguantar el aire.",
+        duration: "3 min",
+        cadence: "3-5 · tandas de 4",
+        focus: "Infantil y primer ciclo",
+        access: "member",
+        accent: "from-rose-300/25 to-amber-300/15",
+        sessionParams: {
+            n: 2,
+            secPerPhase: 4,
+            targetCycles: 24,
+            pattern: [
+                { phase: "I", seconds: 3 },
+                { phase: "E", seconds: 5 },
             ],
         },
     },

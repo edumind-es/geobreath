@@ -7,7 +7,8 @@ Formato libre, en español, de más reciente a más antiguo.
 - **Patrones con respaldo:** tres nuevos en la portada —coherencia 5-5,
   exhalación larga 4-6 y exhalación doble 3-6—, con nombre y descripción en
   los seis idiomas. Ninguno lleva retenciones.
-- **Programas:** «Antes de dormir» (5-5, 15 min) y «Exhalación doble» (3-6).
+- **Programas:** «Antes de dormir» (5-5, 15 min), «Exhalación doble» (3-6) y
+  «Flor y vela» para pequeños (3-5, seis tandas de cuatro, 3 min).
 - **`EVIDENCIA.md`:** 19 referencias con DOI, qué respalda cada patrón y
   programa, qué se sabe en infancia y qué candidatos se descartaron.
 - Tres pruebas nuevas (58 en total). Sin cambio de versión: pendiente de

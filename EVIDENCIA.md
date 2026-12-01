@@ -59,6 +59,7 @@ diagnostica nada, y casi todos los estudios son con personas adultas sanas.
 | Calma profunda 4-7-8 | 4-7-8 | [14] |
 | Antes de dormir *(nuevo)* | 5-5, 15 min | 20 min a 0,1 Hz antes de acostarse mejoraron el sueño en personas con insomnio [15]; 15 min cada noche durante 30 días mejoraron la calidad subjetiva del sueño [16] |
 | Exhalación doble *(nuevo)* | 3-6 | [8], con la misma salvedad que el patrón |
+| Flor y vela *(nuevo)* | 3-5, seis tandas de cuatro (≈3 min) | Cuatro respiraciones lentas guiadas bajaron la activación en niñas y niños de unos siete años [17]. **El estudio duró un minuto y no publica los segundos de cada fase**: el 3-5 y la repetición en seis tandas son decisión docente |
 
 ## Qué se sabe en infancia
 
@@ -87,9 +88,6 @@ diagnostica nada, y casi todos los estudios son con personas adultas sanas.
 
 - **Hiperventilación cíclica** (brazo del ensayo [13]): respiraciones rápidas
   con retención. Descartada para el aula por seguridad.
-- **Cuatro respiraciones para pequeños** [17]: el estudio no publica los
-  segundos de cada fase en las fuentes consultadas. Se podría montar como
-  programa de un minuto, pero los tiempos serían una decisión docente.
 - **4-4-8**: hay un estudio de efectos agudos en hombres jóvenes (*Cardiology
   Journal*, 2024) que no se ha podido contrastar.
 - **Respiración nasal alterna**: no se puede guiar con una figura.

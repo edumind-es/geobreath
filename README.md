@@ -46,7 +46,7 @@ El CI de GitHub (`.github/workflows/ci.yml`) pasa lint, pruebas y compilación e
 Este recurso se ha desarrollado con *vibe coding* con asistencia de IA (Claude Code y ChatGPT), según la [política de IA de EDUmind](https://edumind.es/es/legal/ia). Lo que ha comprobado el autor:
 
 - Los tiempos de los cuatro patrones con respaldo y de los programas (resonancia 5,5-5,5, caja 4-4-4-4, 4-7-8, suspiro fisiológico 2+1/6, coherencia 5-5) y la referencia de Balban et al. (2023), con DOI, en la ayuda y en `CREDITS.md`.
-- **Pendiente de revisión del autor:** los tres patrones y los dos programas añadidos el 2026-11-30 (coherencia 5-5, exhalación larga 4-6, exhalación doble 3-6, «Antes de dormir») y las referencias de [EVIDENCIA.md](EVIDENCIA.md), localizadas con IA a partir de resúmenes.
+- **Pendiente de revisión del autor:** los tres patrones y los tres programas añadidos el 2026-11-30 y 2026-12-01 (coherencia 5-5, exhalación larga 4-6, exhalación doble 3-6, «Antes de dormir», «Flor y vela») y las referencias de [EVIDENCIA.md](EVIDENCIA.md), localizadas con IA a partir de resúmenes.
 - Las pruebas automáticas (`npm test`) y el CI (lint, pruebas, compilación) en cada PR.
 - La revisión de licencias y del material de terceros (`CREDITS.md`, `OFL.txt`).
 - Los textos que ve el alumnado en los seis idiomas (`src/lib/i18n.ts`).
