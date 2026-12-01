@@ -56,10 +56,15 @@ export default function BreathingPanel({ session }: BreathingPanelProps) {
     // Las barras conservan su hueco al ocultarse: así la figura no salta.
     const barra = `relative z-20 transition-opacity duration-500 ${isPlaying ? "pointer-events-none opacity-0" : "opacity-100"}`;
 
+    // Con rondas fijadas (un programa, o el modo aula) se enseña el avance.
+    const cuentaCiclos = objetivoRondas !== null ? `${cycles}/${objetivoRondas}` : `${cycles}`;
     const resumen =
         sessionTime > 0
-            ? `${rondasHechas ? `${t.roundsDone} · ` : ""}${formatTime(sessionTime)} · ${cycles} ${t.cycles.toLowerCase()}`
+            ? `${rondasHechas ? `${t.roundsDone} · ` : ""}${formatTime(sessionTime)} · ${cuentaCiclos} ${t.cycles.toLowerCase()}`
             : t.tapToStart;
+
+    // «Coherencia 5-5» ya dice sus tiempos: no se repiten al lado.
+    const tiemposVisibles = nombreRespiracion.includes(tiemposRespiracion) ? "" : tiemposRespiracion;
 
     return (
         <section
@@ -120,17 +125,18 @@ export default function BreathingPanel({ session }: BreathingPanelProps) {
                 {conAjustes ? (
                     <button
                         type="button"
-                        onClick={() => setPanelAbierto("ajustes")}
+                        onClick={() => setPanelAbierto("respiracion")}
                         className="geo-boton-escena"
-                        aria-label={`${t.changeBreathing}: ${nombreRespiracion}, ${tiemposRespiracion}`}
+                        aria-label={`${t.changeBreathing}: ${nombreRespiracion}${tiemposVisibles ? `, ${tiemposVisibles}` : ""}`}
                     >
                         <span>{nombreRespiracion}</span>
-                        <span className="font-mono text-[0.85em] opacity-90">{tiemposRespiracion}</span>
+                        {tiemposVisibles ? <span className="font-mono text-[0.85em] opacity-90">{tiemposVisibles}</span> : null}
                         <ChevronUp size={18} aria-hidden="true" />
                     </button>
                 ) : (
                     <p className="geo-texto text-sm font-semibold">
-                        {nombreRespiracion} · <span className="font-mono">{tiemposRespiracion}</span>
+                        {nombreRespiracion}
+                        {tiemposVisibles ? <span className="font-mono"> · {tiemposVisibles}</span> : null}
                     </p>
                 )}
             </div>

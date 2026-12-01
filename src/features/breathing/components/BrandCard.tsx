@@ -11,12 +11,10 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
-import { LogIn } from "lucide-react";
 import { LANGUAGE_OPTIONS } from "../lib/breathing";
 import type { BreathingSession } from "../hooks/useBreathingSession";
 
-// Tarjeta de marca + selector de idioma + acceso EDUmind (dentro de Ajustes)
+// Tarjeta de marca + selector de idioma (dentro de Ajustes)
 export default function BrandCard({ session }: { session: BreathingSession }) {
     const { t, lang, setLang } = session;
 
@@ -50,11 +48,6 @@ export default function BrandCard({ session }: { session: BreathingSession }) {
                     </button>
                 ))}
             </div>
-
-            <Link href="/app" className="lm-btn-ghost mt-5 h-12 w-full" aria-label="Acceder con cuenta EDUmind">
-                <LogIn size={18} />
-                Acceso EDUmind
-            </Link>
         </section>
     );
 }

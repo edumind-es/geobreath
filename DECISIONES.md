@@ -18,14 +18,35 @@ Aun así contradecía lo que la app decía de sí misma y la rúbrica VCER lo
 puntúa con 0. Decisión (2026-09-26): quitarlo del todo; no hay métricas que
 compensen romper la promesa «sin analítica».
 
-## Zona con cuenta, opcional y para docentes
+## Sin registro ni zona con cuenta
 
-`/app` exige inicio de sesión OIDC (Authentik de EDUmind) y ofrece programas
-guiados, favoritos e historial. El perfil se guarda en un fichero JSON cifrado
-en reposo (AES-256-GCM, clave derivada de `AUTH_SECRET`), sin base de datos,
-para que una instancia se despliegue con un solo proceso. Si se dejan vacías
-las variables `AUTH_*`, la app arranca sin esa zona. Pendiente: exportación y
-borrado de cuenta desde la propia app.
+Hasta la 2.0.3 hubo una zona `/app` con inicio de sesión OIDC (Authentik de
+EDUmind), programas guiados, favoritos, historial y un perfil cifrado en el
+servidor. Decisión del autor (2026-12-01): retirarla entera. No era necesaria
+para respirar y contradecía el principio «privacidad primero, local primero»
+de EDUmind: el único dato personal que GeoBreath llegaba a tratar existía por
+esa zona. Los diez programas pasan a la portada, sin cuenta
+(`src/features/breathing/lib/programas.ts`); favoritos, historial y perfil
+desaparecen. Se elimina la dependencia `next-auth` y la app deja de necesitar
+variables de entorno.
+
+## La figura es la app
+
+Decisión (2026-12-01): la portada es solo la figura, a pantalla completa, y
+es el único control para respirar. La versión anterior repartía la pantalla
+entre cinco bloques, repetía el botón de inicio tres veces y ofrecía cuatro
+caminos distintos para elegir un ritmo; resultaba poco intuitiva. Ahora hay
+un único sitio para decidir qué se respira («Elegir respiración»), un panel
+de ajustes y otro de accesibilidad, y los tres desaparecen al respirar.
+
+## Accesibilidad por necesidad, no por tecnología
+
+Los apoyos se agrupan por lo que la persona necesita (ver, oír, comprender,
+moverse menos), se pueden combinar y se guardan en el dispositivo. Lo que no
+debe depender de un ajuste está siempre activo: cada fase se distingue por
+palabra, símbolo y color; toda la figura es un botón; teclado y lector de
+pantalla funcionan sin configurar nada. Las rutinas y los programas cambian
+el ritmo, nunca los apoyos.
 
 ## Patrones con respaldo, no por variedad
 

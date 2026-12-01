@@ -15,7 +15,6 @@ import { AlertTriangle, ArrowDown, ArrowUp, Plus, RotateCcw, Save, Trash2 } from
 import type { Phase } from "@/lib/geoLogic";
 import { MAX_PASOS, SEGUNDOS_MAX, SEGUNDOS_MIN } from "@/lib/almacenLocal";
 import { phaseLabel } from "../lib/breathing";
-import { duracionCiclo, PATRONES_GUIA } from "../lib/patrones";
 import type { BreathingSession } from "../hooks/useBreathingSession";
 
 const FASES: Phase[] = ["I", "H", "E"];
@@ -91,7 +90,6 @@ export default function EditorTiempos({ session }: { session: BreathingSession }
         guardarPatron,
         aplicarPatron,
         borrarPatron,
-        aplicarPatronGuia,
         olvidarDatosLocales,
     } = session;
 
@@ -251,33 +249,6 @@ export default function EditorTiempos({ session }: { session: BreathingSession }
                     <RotateCcw size={14} />
                     {t.resetTimes}
                 </button>
-            </div>
-
-            {/* Patrones con respaldo: punto de partida, no adorno */}
-            <div className="mt-5">
-                <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-2">{t.guidedPatterns}</p>
-                <ul className="mt-2 grid gap-2 sm:grid-cols-2">
-                    {PATRONES_GUIA.map((guia) => (
-                        <li key={guia.id}>
-                            <button
-                                type="button"
-                                onClick={() => aplicarPatronGuia(guia.id)}
-                                className="h-full w-full rounded-lg border border-rule bg-paper p-3 text-left transition-colors hover:border-ink-3"
-                            >
-                                <span className="flex items-baseline justify-between gap-2">
-                                    <span className="font-display text-sm font-semibold text-ink">{t[guia.nombreKey]}</span>
-                                    <span className="shrink-0 font-mono text-[10px] text-ink-3">
-                                        {(60 / duracionCiclo(guia.pasos)).toFixed(1)} {t.breathsPerMin}
-                                    </span>
-                                </span>
-                                <span className="mt-1 block font-mono text-[11px] text-ink-2">
-                                    {guia.pasos.map((paso) => `${phaseLabel(paso.phase, t)[0]}${paso.seconds}`).join(" · ")}
-                                </span>
-                                <span className="mt-1 block text-xs leading-5 text-ink-2">{t[guia.descKey]}</span>
-                            </button>
-                        </li>
-                    ))}
-                </ul>
             </div>
 
             {/* Patrones propios */}

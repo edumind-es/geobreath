@@ -8,7 +8,7 @@
  * (at your option) any later version.
  */
 
-const CACHE_VERSION = "geobreath-v2.0.3";
+const CACHE_VERSION = "geobreath-v2.1.0";
 const APP_SHELL_CACHE = `${CACHE_VERSION}-shell`;
 const RUNTIME_CACHE = `${CACHE_VERSION}-runtime`;
 
@@ -30,8 +30,6 @@ const isCacheableRequest = (request) => {
     if (request.method !== "GET") return false;
     if (url.origin !== self.location.origin) return false;
     if (url.pathname.startsWith("/api/")) return false;
-    if (url.pathname.startsWith("/app/")) return false;
-    if (url.pathname.startsWith("/sign-in")) return false;
 
     return true;
 };

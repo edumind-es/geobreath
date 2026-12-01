@@ -1,6 +1,6 @@
 {
   "name": "geobreath_react",
-  "version": "2.0.3",
+  "version": "2.1.0",
   "author": "Luis Vilela Acu\u00f1a <contacto@edumind.es>",
   "private": true,
   "scripts": {
@@ -15,7 +15,6 @@
     "framer-motion": "^13.1.1",
     "lucide-react": "^1.37.0",
     "next": "^16.3.3",
-    "next-auth": "^5.0.0-beta.32",
     "react": "^19.2.8",
     "react-dom": "^19.2.8"
   },

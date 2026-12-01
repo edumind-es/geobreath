@@ -188,6 +188,13 @@ export function moverPaso(pasos: PhaseStep[], indice: number, direccion: -1 | 1)
  *    Los segundos concretos son una adaptación a un ciclo corto para el aula;
  *    el estudio fija la proporción, no los tiempos.
  *
+ *  - Flor y vela 3-5: cuatro respiraciones lentas para pequeños (Obradović et
+ *    al., 2021). El estudio no publica los segundos: 3-5 es decisión docente.
+ *
+ * Van en el orden en que se ofrecen en la lista «Elegir respiración»: primero
+ * las de ritmo lento sin retenciones, que son las mejor respaldadas, y al
+ * final las que llevan retención o doble inspiración.
+ *
  * Referencias completas, con DOI y límites de cada estudio, en EVIDENCIA.md.
  *
  * Ninguno lleva retenciones por encima del umbral de aviso, así que todos son
@@ -203,7 +210,8 @@ export interface PatronGuia {
         | "patternSigh"
         | "patternCoherence"
         | "patternLongExhale"
-        | "patternDoubleExhale";
+        | "patternDoubleExhale"
+        | "patternFlowerCandle";
     descKey:
         | "patternResonanceDesc"
         | "patternBoxDesc"
@@ -211,11 +219,21 @@ export interface PatronGuia {
         | "patternSighDesc"
         | "patternCoherenceDesc"
         | "patternLongExhaleDesc"
-        | "patternDoubleExhaleDesc";
+        | "patternDoubleExhaleDesc"
+        | "patternFlowerCandleDesc";
     pasos: PhaseStep[];
 }
 
 export const PATRONES_GUIA: PatronGuia[] = [
+    {
+        id: "coherencia",
+        nombreKey: "patternCoherence",
+        descKey: "patternCoherenceDesc",
+        pasos: [
+            { phase: "I", seconds: 5 },
+            { phase: "E", seconds: 5 },
+        ],
+    },
     {
         id: "resonancia",
         nombreKey: "patternResonance",
@@ -223,6 +241,33 @@ export const PATRONES_GUIA: PatronGuia[] = [
         pasos: [
             { phase: "I", seconds: 5.5 },
             { phase: "E", seconds: 5.5 },
+        ],
+    },
+    {
+        id: "exhalacion-larga",
+        nombreKey: "patternLongExhale",
+        descKey: "patternLongExhaleDesc",
+        pasos: [
+            { phase: "I", seconds: 4 },
+            { phase: "E", seconds: 6 },
+        ],
+    },
+    {
+        id: "exhalacion-doble",
+        nombreKey: "patternDoubleExhale",
+        descKey: "patternDoubleExhaleDesc",
+        pasos: [
+            { phase: "I", seconds: 3 },
+            { phase: "E", seconds: 6 },
+        ],
+    },
+    {
+        id: "flor-y-vela",
+        nombreKey: "patternFlowerCandle",
+        descKey: "patternFlowerCandleDesc",
+        pasos: [
+            { phase: "I", seconds: 3 },
+            { phase: "E", seconds: 5 },
         ],
     },
     {
@@ -253,33 +298,6 @@ export const PATRONES_GUIA: PatronGuia[] = [
         pasos: [
             { phase: "I", seconds: 2 },
             { phase: "I", seconds: 1 },
-            { phase: "E", seconds: 6 },
-        ],
-    },
-    {
-        id: "coherencia",
-        nombreKey: "patternCoherence",
-        descKey: "patternCoherenceDesc",
-        pasos: [
-            { phase: "I", seconds: 5 },
-            { phase: "E", seconds: 5 },
-        ],
-    },
-    {
-        id: "exhalacion-larga",
-        nombreKey: "patternLongExhale",
-        descKey: "patternLongExhaleDesc",
-        pasos: [
-            { phase: "I", seconds: 4 },
-            { phase: "E", seconds: 6 },
-        ],
-    },
-    {
-        id: "exhalacion-doble",
-        nombreKey: "patternDoubleExhale",
-        descKey: "patternDoubleExhaleDesc",
-        pasos: [
-            { phase: "I", seconds: 3 },
             { phase: "E", seconds: 6 },
         ],
     },

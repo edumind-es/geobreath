@@ -41,6 +41,7 @@ import {
     quitarPaso,
     PATRONES_GUIA,
 } from "../lib/patrones";
+import { PROGRAMAS } from "../lib/programas";
 import { translations, type Language } from "@/lib/i18n";
 import { phaseLabel, shapeLabel, type ShapeValue } from "../lib/breathing";
 
@@ -50,7 +51,7 @@ const HTML_LANG: Record<Language, string> = { es: "es", gl: "gl", cat: "ca", eu:
 export type Preset = "calm" | "focus" | "recover";
 
 /** Panel lateral abierto sobre el escenario, si lo hay. */
-export type PanelAbierto = "ajustes" | "accesibilidad" | null;
+export type PanelAbierto = "respiracion" | "ajustes" | "accesibilidad" | null;
 
 /** Dos ciclos son el mismo si coinciden fase a fase y segundo a segundo. */
 function mismosPasos(a: PhaseStep[], b: PhaseStep[]): boolean {
@@ -147,24 +148,35 @@ export function useBreathingSession() {
     const activePictogram =
         currentPhase === "I" ? "/img/inspiro.png" : currentPhase === "E" ? "/img/exhalo.png" : "/img/aguanta.png";
 
-    // Nombre y tiempos de la respiración elegida: es la única etiqueta que
-    // acompaña a la figura en reposo. Si el ciclo coincide con un patrón con
-    // respaldo se usa su nombre; si no, el de la figura.
-    const guiaActiva =
-        modoEditor === "avanzado" ? PATRONES_GUIA.find((guia) => mismosPasos(guia.pasos, pasosEditables)) : undefined;
-    const nombreRespiracion = guiaActiva ? t[guiaActiva.nombreKey] : modoEditor === "avanzado" ? t.customized : activeShapeLabel;
+    // Qué respiración está elegida: es la única etiqueta que acompaña a la
+    // figura en reposo y lo que se marca en la lista. Un programa es un ciclo
+    // con sus rondas; una respiración con respaldo, solo el ciclo; si no
+    // coincide con ninguna, es la figura o un ciclo propio.
+    const programaActivo = PROGRAMAS.find(
+        (programa) => programa.rondas === objetivoRondas && mismosPasos(programa.pasos, pasosEditables),
+    );
+    const guiaActiva = programaActivo ? undefined : PATRONES_GUIA.find((guia) => mismosPasos(guia.pasos, pasosEditables));
+    const nombreRespiracion = programaActivo
+        ? programaActivo.textos[lang].titulo
+        : guiaActiva
+          ? t[guiaActiva.nombreKey]
+          : modoEditor === "avanzado"
+            ? t.customized
+            : activeShapeLabel;
     const comaDecimal = lang !== "en" && lang !== "zh";
     const textoSegundos = (valor: number) => (comaDecimal ? String(valor).replace(".", ",") : String(valor));
-    const todosIguales = pasosEditables.every((paso) => paso.seconds === pasosEditables[0]?.seconds);
-    const tiemposRespiracion =
-        todosIguales && pasosEditables.length > 4
-            ? `${pasosEditables.length} × ${textoSegundos(pasosEditables[0].seconds)} s`
-            : pasosEditables.map((paso) => textoSegundos(paso.seconds)).join("-");
+    /** «4-7-8», «5,5-5,5» o, si son muchos lados iguales, «6 × 2,5 s». */
+    const formatearTiempos = (pasos: PhaseStep[]) =>
+        pasos.length > 4 && pasos.every((paso) => paso.seconds === pasos[0].seconds)
+            ? `${pasos.length} × ${textoSegundos(pasos[0].seconds)} s`
+            : pasos.map((paso) => textoSegundos(paso.seconds)).join("-");
+    const tiemposRespiracion = formatearTiempos(pasosEditables);
 
     // Modo embed y estrategia de partida, desde la URL.
     //
     // Contrato con quien incrusta Breath en un iframe (hoy, la pizarra EDUmind):
-    // embed=1, panel=1, lados=N, segundos=S, preset=P, patron=ID, rondas=N, auto=1.
+    // embed=1, panel=1, lados=N, segundos=S, preset=P, patron=ID, programa=ID,
+    // rondas=N, auto=1.
     // Todo es opcional y lo que no se entienda se ignora: un enlace viejo sigue
     // funcionando exactamente igual que antes.
     /*
@@ -215,6 +227,14 @@ export function useBreathingSession() {
             setModoEditor("avanzado");
         }
 
+        // Un programa es un patrón con sus rondas: mismo camino que `patron`.
+        const programa = PROGRAMAS.find((entrada) => entrada.id === params.get("programa"));
+        if (programa) {
+            setPasosLibres(programa.pasos);
+            setModoEditor("avanzado");
+            setObjetivoRondas(programa.rondas);
+        }
+
         // El preset después: lados y segundos explícitos mandan sobre él.
         const preset = params.get("preset");
         if (esPreset(preset)) {
@@ -235,7 +255,7 @@ export function useBreathingSession() {
 
         // Un ritmo pedido por la URL manda sobre los tiempos afinados a mano:
         // si no, la pizarra pediría 3 s y sonaría el patrón guardado del día.
-        if (!guia && (esPreset(preset) || lados !== null || segundos !== null)) {
+        if (!guia && !programa && (esPreset(preset) || lados !== null || segundos !== null)) {
             setTiemposPorLado(null);
             setModoEditor("simple");
         }
@@ -515,6 +535,7 @@ export function useBreathingSession() {
     const aplicarPatron = (id: string) => {
         const patron = patronesGuardados.find((entrada) => entrada.id === id);
         if (!patron) return;
+        if (programaActivo) setObjetivoRondas(null);
         setPasosLibres(patron.pasos);
         setModoEditor("avanzado");
         setCycles(0);
@@ -537,8 +558,22 @@ export function useBreathingSession() {
     const aplicarPatronGuia = (id: string) => {
         const guia = PATRONES_GUIA.find((patron) => patron.id === id);
         if (!guia) return;
+        // Las rondas que traía un programa no se heredan: una respiración suelta
+        // no tiene duración fijada. Las que la persona puso a mano se respetan.
+        if (programaActivo) setObjetivoRondas(null);
         setPasosLibres(guia.pasos);
         setModoEditor("avanzado");
+        setCycles(0);
+        setCurrentPhase("I");
+    };
+
+    /** Aplica un programa: su ciclo y las rondas tras las que se detiene solo. */
+    const aplicarPrograma = (id: string) => {
+        const programa = PROGRAMAS.find((entrada) => entrada.id === id);
+        if (!programa) return;
+        setPasosLibres(programa.pasos);
+        setModoEditor("avanzado");
+        setObjetivoRondas(programa.rondas);
         setCycles(0);
         setCurrentPhase("I");
     };
@@ -589,6 +624,9 @@ export function useBreathingSession() {
         activePictogram,
         nombreRespiracion,
         tiemposRespiracion,
+        guiaActivaId: guiaActiva?.id ?? null,
+        programaActivoId: programaActivo?.id ?? null,
+        formatearTiempos,
         pattern,
         ladosEfectivos,
         pasosEditables,
@@ -624,6 +662,7 @@ export function useBreathingSession() {
         borrarPatron,
         cambiarObjetivoRondas,
         aplicarPatronGuia,
+        aplicarPrograma,
         cambiarAccesibilidad,
         olvidarDatosLocales,
     };

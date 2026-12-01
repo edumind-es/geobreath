@@ -143,6 +143,18 @@ export interface AppTranslations {
     lessMotion: string;
     lessMotionDesc: string;
     a11yAlways: string;
+    // Lista «Elegir respiración»
+    chooseBreathing: string;
+    breathings: string;
+    breathingsDesc: string;
+    programs: string;
+    programsDesc: string;
+    createMine: string;
+    createMineDesc: string;
+    minutesShort: string;
+    roundsShort: string;
+    patternFlowerCandle: string;
+    patternFlowerCandleDesc: string;
 }
 
 export const translations: Record<Language, AppTranslations> = {
@@ -174,7 +186,7 @@ export const translations: Record<Language, AppTranslations> = {
         faqTitle: "Preguntas frecuentes",
         faq: [
             { q: "¿Qué es GeoBreath?", a: "Es una herramienta de respiración guiada para regular el ritmo, mejorar la concentración y bajar la carga mental usando recorridos geométricos." },
-            { q: "¿Es privado?", a: "Sí. La respiración funciona en el dispositivo, sin cuenta y sin analítica: las preferencias se guardan solo en este navegador y puedes borrarlas. La zona con cuenta EDUmind (opcional, para docentes) guarda el perfil cifrado en el servidor de EDUmind." },
+            { q: "¿Es privado?", a: "Sí. La respiración funciona en el dispositivo, sin cuenta y sin analítica: las preferencias se guardan solo en este navegador y puedes borrarlas." },
             { q: "¿Cómo se usa mejor?", a: "Elige una figura, ajusta los segundos por lado y sigue el punto. Puedes activar apoyos de sonido, vibración, pictogramas o voz." }
         ],
         tagline: "Respira con una interfaz más clara y menos ruido",
@@ -264,7 +276,18 @@ export const translations: Record<Language, AppTranslations> = {
         countSecondsDesc: "Un número indica cuánto queda de cada fase.",
         lessMotion: "Menos movimiento",
         lessMotionDesc: "La figura no cambia de tamaño ni deja estela.",
-        a11yAlways: "Siempre activo: cada fase se distingue por palabra, símbolo y color; toda la figura es un botón; funciona con teclado (espacio) y con lector de pantalla."
+        a11yAlways: "Siempre activo: cada fase se distingue por palabra, símbolo y color; toda la figura es un botón; funciona con teclado (espacio) y con lector de pantalla.",
+        chooseBreathing: "Elegir respiración",
+        breathings: "Respiraciones",
+        breathingsDesc: "Sin límite de tiempo: paras cuando quieras.",
+        programs: "Programas",
+        programsDesc: "Una respiración con duración fijada: se detiene sola al terminar.",
+        createMine: "Crear la mía",
+        createMineDesc: "Elige figura y segundos, o monta un ciclo libre paso a paso.",
+        minutesShort: "min",
+        roundsShort: "rondas",
+        patternFlowerCandle: "Flor y vela 3-5",
+        patternFlowerCandleDesc: "Huele la flor y sopla la vela despacito. Para los más pequeños."
     },
     gl: {
         inspire: "Inspira",
@@ -294,7 +317,7 @@ export const translations: Record<Language, AppTranslations> = {
         faqTitle: "Preguntas frecuentes",
         faq: [
             { q: "Que é GeoBreath?", a: "É unha ferramenta de respiración guiada para regular o ritmo, mellorar a concentración e reducir a carga mental con percorridos xeométricos." },
-            { q: "É privado?", a: "Si. A respiración funciona no dispositivo, sen conta e sen analítica: as preferencias gárdanse só neste navegador e podes borralas. A zona con conta EDUmind (opcional, para docentes) garda o perfil cifrado no servidor de EDUmind." },
+            { q: "É privado?", a: "Si. A respiración funciona no dispositivo, sen conta e sen analítica: as preferencias gárdanse só neste navegador e podes borralas." },
             { q: "Como se usa mellor?", a: "Escolle unha figura, axusta os segundos por lado e segue o punto. Podes activar son, vibración, pictogramas ou voz." }
         ],
         tagline: "Respira cunha interface máis clara e menos ruído",
@@ -384,7 +407,18 @@ export const translations: Record<Language, AppTranslations> = {
         countSecondsDesc: "Un número indica canto queda de cada fase.",
         lessMotion: "Menos movemento",
         lessMotionDesc: "A figura non cambia de tamaño nin deixa ronsel.",
-        a11yAlways: "Sempre activo: cada fase distínguese por palabra, símbolo e cor; toda a figura é un botón; funciona con teclado (espazo) e con lector de pantalla."
+        a11yAlways: "Sempre activo: cada fase distínguese por palabra, símbolo e cor; toda a figura é un botón; funciona con teclado (espazo) e con lector de pantalla.",
+        chooseBreathing: "Elixir respiración",
+        breathings: "Respiracións",
+        breathingsDesc: "Sen límite de tempo: paras cando queiras.",
+        programs: "Programas",
+        programsDesc: "Unha respiración con duración fixada: detense soa ao rematar.",
+        createMine: "Crear a miña",
+        createMineDesc: "Elixe figura e segundos, ou monta un ciclo libre paso a paso.",
+        minutesShort: "min",
+        roundsShort: "roldas",
+        patternFlowerCandle: "Flor e candea 3-5",
+        patternFlowerCandleDesc: "Cheira a flor e sopra a candea amodiño. Para os máis pequenos."
     },
     cat: {
         inspire: "Inspira",
@@ -414,7 +448,7 @@ export const translations: Record<Language, AppTranslations> = {
         faqTitle: "Preguntes freqüents",
         faq: [
             { q: "Què és GeoBreath?", a: "És una eina de respiració guiada per regular el ritme, millorar la concentració i reduir la càrrega mental amb recorreguts geomètrics." },
-            { q: "És privat?", a: "Sí. La respiració funciona al dispositiu, sense compte i sense analítica: les preferències es desen només en aquest navegador i les pots esborrar. La zona amb compte EDUmind (opcional, per a docents) desa el perfil xifrat al servidor d'EDUmind." },
+            { q: "És privat?", a: "Sí. La respiració funciona al dispositiu, sense compte i sense analítica: les preferències es desen només en aquest navegador i les pots esborrar." },
             { q: "Com s'utilitza millor?", a: "Tria una figura, ajusta els segons per costat i segueix el punt. Pots activar so, vibració, pictogrames o veu." }
         ],
         tagline: "Respira amb una interfície més clara i menys soroll",
@@ -504,7 +538,18 @@ export const translations: Record<Language, AppTranslations> = {
         countSecondsDesc: "Un número indica quant queda de cada fase.",
         lessMotion: "Menys moviment",
         lessMotionDesc: "La figura no canvia de mida ni deixa estela.",
-        a11yAlways: "Sempre actiu: cada fase es distingeix per paraula, símbol i color; tota la figura és un botó; funciona amb teclat (espai) i amb lector de pantalla."
+        a11yAlways: "Sempre actiu: cada fase es distingeix per paraula, símbol i color; tota la figura és un botó; funciona amb teclat (espai) i amb lector de pantalla.",
+        chooseBreathing: "Triar respiració",
+        breathings: "Respiracions",
+        breathingsDesc: "Sense límit de temps: pares quan vulguis.",
+        programs: "Programes",
+        programsDesc: "Una respiració amb durada fixada: s'atura sola en acabar.",
+        createMine: "Crear la meva",
+        createMineDesc: "Tria figura i segons, o munta un cicle lliure pas a pas.",
+        minutesShort: "min",
+        roundsShort: "rondes",
+        patternFlowerCandle: "Flor i espelma 3-5",
+        patternFlowerCandleDesc: "Olora la flor i bufa l'espelma a poc a poc. Per als més petits."
     },
     eu: {
         inspire: "Arnasa hartu",
@@ -534,7 +579,7 @@ export const translations: Record<Language, AppTranslations> = {
         faqTitle: "Ohiko galderak",
         faq: [
             { q: "Zer da GeoBreath?", a: "Arnasketa gidatuko tresna bat da, erritmoa erregulatzeko, kontzentrazioa hobetzeko eta karga mentala jaisteko ibilbide geometrikoekin." },
-            { q: "Pribatua al da?", a: "Bai. Arnasketak gailuan bertan funtzionatzen du, konturik eta analitikarik gabe: hobespenak nabigatzaile honetan bakarrik gordetzen dira eta ezaba ditzakezu. EDUmind kontuko eremuak (aukerakoa, irakasleentzat) profila zifratuta gordetzen du EDUmind zerbitzarian." },
+            { q: "Pribatua al da?", a: "Bai. Arnasketak gailuan bertan funtzionatzen du, konturik eta analitikarik gabe: hobespenak nabigatzaile honetan bakarrik gordetzen dira eta ezaba ditzakezu." },
             { q: "Nola erabili hobeto?", a: "Aukeratu irudi bat, doitu segundoak alde bakoitzeko eta jarraitu puntua. Soinua, bibrazioa, pictogramak edo ahotsa aktiba ditzakezu." }
         ],
         tagline: "Arnasa hartu interfaze argiago batekin eta zarata gutxiagorekin",
@@ -624,7 +669,18 @@ export const translations: Record<Language, AppTranslations> = {
         countSecondsDesc: "Zenbaki batek fase bakoitzean zenbat geratzen den adierazten du.",
         lessMotion: "Mugimendu gutxiago",
         lessMotionDesc: "Irudiak ez du tamainaz aldatzen, ezta arrastorik uzten ere.",
-        a11yAlways: "Beti aktibo: fase bakoitza hitzez, ikurrez eta kolorez bereizten da; irudi osoa botoi bat da; teklatuarekin (zuriunea) eta pantaila-irakurgailuarekin dabil."
+        a11yAlways: "Beti aktibo: fase bakoitza hitzez, ikurrez eta kolorez bereizten da; irudi osoa botoi bat da; teklatuarekin (zuriunea) eta pantaila-irakurgailuarekin dabil.",
+        chooseBreathing: "Aukeratu arnasketa",
+        breathings: "Arnasketak",
+        breathingsDesc: "Denbora-mugarik gabe: nahi duzunean gelditu.",
+        programs: "Programak",
+        programsDesc: "Iraupen finkoko arnasketa: amaitzean bere kabuz gelditzen da.",
+        createMine: "Sortu nirea",
+        createMineDesc: "Aukeratu irudia eta segundoak, edo osatu ziklo librea urratsez urrats.",
+        minutesShort: "min",
+        roundsShort: "txanda",
+        patternFlowerCandle: "Lorea eta kandela 3-5",
+        patternFlowerCandleDesc: "Usaindu lorea eta putz egin kandelari poliki. Txikienentzat."
     },
     en: {
         inspire: "Inhale",
@@ -654,7 +710,7 @@ export const translations: Record<Language, AppTranslations> = {
         faqTitle: "Frequently asked questions",
         faq: [
             { q: "What is GeoBreath?", a: "It is a guided breathing tool built to regulate pace, improve focus and reduce mental load through geometric breathing paths." },
-            { q: "Is it private?", a: "Yes. Breathing runs on the device, with no account and no analytics: preferences are stored only in this browser and you can delete them. The optional EDUmind account area (for teachers) stores the profile encrypted on the EDUmind server." },
+            { q: "Is it private?", a: "Yes. Breathing runs on the device, with no account and no analytics: preferences are stored only in this browser and you can delete them." },
             { q: "How should I use it?", a: "Pick a shape, adjust the seconds per side and follow the moving point. You can enable sound, vibration, pictograms or voice." }
         ],
         tagline: "Breathe with a clearer interface and less noise",
@@ -744,7 +800,18 @@ export const translations: Record<Language, AppTranslations> = {
         countSecondsDesc: "A number shows how long is left in each phase.",
         lessMotion: "Less motion",
         lessMotionDesc: "The shape does not change size or leave a trail.",
-        a11yAlways: "Always on: each phase is told apart by word, symbol and colour; the whole shape is a button; it works with a keyboard (space) and with a screen reader."
+        a11yAlways: "Always on: each phase is told apart by word, symbol and colour; the whole shape is a button; it works with a keyboard (space) and with a screen reader.",
+        chooseBreathing: "Choose breathing",
+        breathings: "Breathing patterns",
+        breathingsDesc: "No time limit: stop whenever you like.",
+        programs: "Programmes",
+        programsDesc: "A breathing pattern with a set length: it stops by itself at the end.",
+        createMine: "Create my own",
+        createMineDesc: "Pick a shape and seconds, or build a free cycle step by step.",
+        minutesShort: "min",
+        roundsShort: "rounds",
+        patternFlowerCandle: "Flower and candle 3-5",
+        patternFlowerCandleDesc: "Smell the flower and gently blow out the candle. For the youngest."
     },
     zh: {
         inspire: "吸气",
@@ -774,7 +841,7 @@ export const translations: Record<Language, AppTranslations> = {
         faqTitle: "常见问题",
         faq: [
             { q: "什么是 GeoBreath？", a: "这是一个引导呼吸工具，通过几何路径帮助你调节节奏、提升专注并降低心理负荷。" },
-            { q: "它是私密的吗？", a: "是的。呼吸练习在设备本地运行，无需账户，也没有分析统计：偏好设置仅保存在此浏览器中，你可以随时删除。可选的 EDUmind 账户区（面向教师）会将个人资料加密保存在 EDUmind 服务器上。" },
+            { q: "它是私密的吗？", a: "是的。呼吸练习在设备本地运行，无需账户，也没有分析统计：偏好设置仅保存在此浏览器中，你可以随时删除。" },
             { q: "怎样使用更好？", a: "选择图形，调整每边秒数，并跟随移动点。你也可以开启声音、震动、图示或语音。" }
         ],
         tagline: "用更清晰、更安静的界面呼吸",
@@ -864,6 +931,17 @@ export const translations: Record<Language, AppTranslations> = {
         countSecondsDesc: "数字显示每个阶段还剩多少秒。",
         lessMotion: "减少动态效果",
         lessMotionDesc: "图形不会改变大小，也不留拖尾。",
-        a11yAlways: "始终开启：每个阶段都以文字、符号和颜色区分；整个图形就是按钮；支持键盘（空格键）和屏幕阅读器。"
+        a11yAlways: "始终开启：每个阶段都以文字、符号和颜色区分；整个图形就是按钮；支持键盘（空格键）和屏幕阅读器。",
+        chooseBreathing: "选择呼吸方式",
+        breathings: "呼吸方式",
+        breathingsDesc: "不限时间：随时可以停下。",
+        programs: "练习方案",
+        programsDesc: "设定了时长的呼吸方式：结束时自动停止。",
+        createMine: "自己创建",
+        createMineDesc: "选择图形和秒数，或一步步搭建自由循环。",
+        minutesShort: "分钟",
+        roundsShort: "轮",
+        patternFlowerCandle: "闻花吹蜡烛 3-5",
+        patternFlowerCandleDesc: "闻一闻花，再轻轻吹蜡烛。适合幼儿。"
     }
 };

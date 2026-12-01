@@ -13,8 +13,7 @@
  *
  * GeoBreath es local first: idioma, ritmo, apoyos y patrones propios viven en
  * el dispositivo de quien respira, no en el servidor. Nada de esto sale de aquí
- * ni requiere cuenta. El almacén de sesiones premium (`server/repos`) es otra
- * cosa distinta y solo entra en juego con SSO.
+ * ni requiere cuenta: GeoBreath no tiene registro ni guarda nada en servidor.
  *
  * Todo lo que se lee se valida: la persona puede editar localStorage a mano, y
  * una versión anterior de la app pudo dejar datos con otra forma.

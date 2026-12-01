@@ -47,14 +47,14 @@ diagnostica nada, y casi todos los estudios son con personas adultas sanas.
 | 4-7-8 | 4-7-8 | Mejora de variabilidad cardíaca y tensión en jóvenes sanos [14] | Menos efecto que 6/min [10]; pocos estudios |
 | Suspiro fisiológico | 2+1 / 6 | Cinco minutos al día durante un mes mejoraron el ánimo más que la meditación y bajaron la frecuencia respiratoria [13] | Un solo ensayo, remoto, adultos |
 
-## Programas de la zona con cuenta (`src/features/premium/data/programs.ts`)
+## Programas (`src/features/breathing/lib/programas.ts`)
 
 | Programa | Tiempos | Respaldo |
 |---|---|---|
 | Coherencia cardíaca, Pausa activa de aula | 5-5 | [1][3] |
 | Vuelta a la calma | 4-6 | [6][7][11] |
 | Suelta el enfado | 4-8 | Proporción 1:2 [8]. Ningún estudio de los revisados mide el enfado: el nombre describe un uso, no un resultado probado |
-| Ancla anti-ansiedad | suspiro | [13] |
+| Ancla anti-ansiedad | suspiro, 2+1 / 6 (los mismos tiempos que el patrón) | [13] |
 | Caja de foco | 4-4-4-4 | [12][13] |
 | Calma profunda 4-7-8 | 4-7-8 | [14] |
 | Antes de dormir *(nuevo)* | 5-5, 15 min | 20 min a 0,1 Hz antes de acostarse mejoraron el sueño en personas con insomnio [15]; 15 min cada noche durante 30 días mejoraron la calidad subjetiva del sueño [16] |

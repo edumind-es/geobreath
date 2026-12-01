@@ -2,7 +2,7 @@
 
 Formato libre, en español, de más reciente a más antiguo.
 
-## Sin publicar · Escenario único y accesibilidad universal
+## 2.1.0 — 2026-12-01 · Escenario único, accesibilidad universal y sin registro
 
 - **La portada es la figura.** Ocupa toda la pantalla y es el único control
   para respirar: se toca (o se pulsa espacio) para empezar y para pausar.
@@ -22,8 +22,21 @@ Formato libre, en español, de más reciente a más antiguo.
   rápidas cambian el ritmo pero ya no tocan los apoyos sensoriales.
 - Textos nuevos en los seis idiomas. El contrato de URL del modo incrustado
   no cambia; con `embed=1` los ajustes solo se ofrecen si se pide `panel=1`.
+- **«Elegir respiración»:** una sola lista para decidir qué se respira, con
+  ocho respiraciones con respaldo (se suma «Flor y vela 3-5»), los diez
+  programas con su duración y los patrones propios. Sustituye a las rutinas
+  rápidas y a la lista de patrones del editor. Con rondas fijadas, la figura
+  en reposo enseña el avance (3/24).
+- **Sin registro.** Se retira la zona con cuenta EDUmind (`/app`, inicio de
+  sesión, favoritos, historial y perfil en el servidor) y la dependencia
+  `next-auth`. Los programas pasan a la portada, para todo el mundo y en los
+  seis idiomas; se pueden pedir por URL con `programa=ID`. La app ya no
+  guarda nada en el servidor ni usa cookies.
+- «Ancla anti-ansiedad» usa los tiempos del patrón suspiro (2+1/6) en vez de
+  1,6+1/6, para caber en la rejilla de medio segundo del editor.
+- 64 pruebas (seis nuevas, de programas y de «Flor y vela»).
 
-## Sin publicar · Biblioteca ampliada con evidencia
+### Biblioteca ampliada con evidencia (incluida en la 2.1.0)
 
 - **Patrones con respaldo:** tres nuevos en la portada —coherencia 5-5,
   exhalación larga 4-6 y exhalación doble 3-6—, con nombre y descripción en
@@ -32,8 +45,8 @@ Formato libre, en español, de más reciente a más antiguo.
   «Flor y vela» para pequeños (3-5, seis tandas de cuatro, 3 min).
 - **`EVIDENCIA.md`:** 19 referencias con DOI, qué respalda cada patrón y
   programa, qué se sabe en infancia y qué candidatos se descartaron.
-- Tres pruebas nuevas (58 en total). Sin cambio de versión: pendiente de
-  revisión del autor.
+- Tres pruebas nuevas. Las referencias de `EVIDENCIA.md` se localizaron con IA
+  a partir de resúmenes y siguen pendientes de revisión del autor.
 
 ## 2.0.3 — 2026-09-26 · Corrección VCER
 

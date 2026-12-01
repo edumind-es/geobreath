@@ -39,7 +39,6 @@ llamadas a Google en tiempo de uso.
 | Paquete | Licencia | Para qué |
 |---|---|---|
 | next, react, react-dom | MIT | Framework y renderizado |
-| next-auth | ISC | Inicio de sesión OIDC (opcional) |
 | framer-motion | MIT | Animación de la figura |
 | lucide-react | ISC | Iconos |
 | tailwindcss | MIT | Utilidades CSS |

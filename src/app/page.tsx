@@ -24,7 +24,7 @@ import PanelLateral from "@/features/breathing/components/PanelLateral";
 import AccesibilidadPanel from "@/features/breathing/components/AccesibilidadPanel";
 import BrandCard from "@/features/breathing/components/BrandCard";
 import ControlsPanel from "@/features/breathing/components/ControlsPanel";
-import PresetsCard from "@/features/breathing/components/PresetsCard";
+import SelectorRespiracion from "@/features/breathing/components/SelectorRespiracion";
 import FaqDialog from "@/features/breathing/components/FaqDialog";
 
 // La portada es la figura y nada más. Ajustes, accesibilidad y ayuda se abren
@@ -44,9 +44,14 @@ export default function Home() {
                 </PanelLateral>
             ) : null}
 
+            {panelAbierto === "respiracion" ? (
+                <PanelLateral titulo={t.chooseBreathing} etiquetaCerrar={t.close} onClose={cerrarPanel}>
+                    <SelectorRespiracion session={session} />
+                </PanelLateral>
+            ) : null}
+
             {panelAbierto === "ajustes" ? (
                 <PanelLateral titulo={t.settings} etiquetaCerrar={t.close} onClose={cerrarPanel}>
-                    <PresetsCard session={session} />
                     <ControlsPanel session={session} />
                     <BrandCard session={session} />
                 </PanelLateral>
