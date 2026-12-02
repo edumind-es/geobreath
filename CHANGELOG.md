@@ -2,6 +2,16 @@
 
 Formato libre, en español, de más reciente a más antiguo.
 
+## 2.1.1 — 2026-12-02 · La figura encaja en paneles de aula con navegador antiguo
+
+- **Corrección.** En pantallas interactivas con un Chrome anterior al 108
+  (visto en un panel de aula con Android 11 y Chrome 99) la figura salía
+  cortada en reposo: la altura de la escena dependía solo de la unidad `dvh`,
+  que ese navegador no entiende. Ahora se fija primero en `vh` y `dvh` queda
+  como mejora donde existe.
+- El marco de la figura se ancla a su hueco en vez de medirse con porcentajes.
+- Mantenimiento: `.claude/` queda fuera de la comprobación de tipos y del lint.
+
 ## 2.1.0 — 2026-12-01 · Escenario único, accesibilidad universal y sin registro
 
 - **La portada es la figura.** Ocupa toda la pantalla y es el único control

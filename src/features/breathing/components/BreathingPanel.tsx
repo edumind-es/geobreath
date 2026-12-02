@@ -69,7 +69,7 @@ export default function BreathingPanel({ session }: BreathingPanelProps) {
     return (
         <section
             data-lm-theme="noche"
-            className={`geo-stage flex flex-col ${isPlaying ? "fixed inset-0 z-40" : "relative h-[calc(100dvh-7px)]"}`}
+            className={`geo-stage flex flex-col ${isPlaying ? "fixed inset-0 z-40" : "geo-stage--reposo relative"}`}
         >
             {/* Barra superior */}
             <div className={`${barra} flex items-center justify-between gap-3 px-4 py-3`} inert={isPlaying}>

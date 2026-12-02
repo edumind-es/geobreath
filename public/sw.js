@@ -8,7 +8,7 @@
  * (at your option) any later version.
  */
 
-const CACHE_VERSION = "geobreath-v2.1.0";
+const CACHE_VERSION = "geobreath-v2.1.1";
 const APP_SHELL_CACHE = `${CACHE_VERSION}-shell`;
 const RUNTIME_CACHE = `${CACHE_VERSION}-runtime`;
 
