@@ -93,7 +93,7 @@ export default function RootLayout({
                 <PWARegister />
                 <EDUmindFooter
                     appName="GeoBreath"
-                    version="2.1.1"
+                    version="2.1.2"
                     versionStage="Stable"
                     feedbackUrl="https://github.com/edumind-es/geobreath/issues"
                     homeHref="/"
