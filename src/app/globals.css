@@ -109,6 +109,21 @@ select:focus-visible {
     color: #ece8dd;
 }
 
+/* Altura de la escena en reposo: la pantalla menos la franja superior (7px).
+   Va primero en `vh`, que entienden todos los navegadores; `dvh` solo afina
+   en los modernos (barra de direcciones del móvil). Con `dvh` a secas, un
+   panel de aula con Chrome anterior al 108 descarta la línea, la escena se
+   queda sin altura y la figura se dibuja tan alta como ancha es la pantalla. */
+.geo-stage--reposo {
+    height: calc(100vh - 7px);
+}
+
+@supports (height: 100dvh) {
+    .geo-stage--reposo {
+        height: calc(100dvh - 7px);
+    }
+}
+
 /* Texto y botones que acompañan a la figura en reposo (sobre fondo noche) */
 .geo-texto {
     color: #f4f1e8;

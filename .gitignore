@@ -57,3 +57,6 @@ run/
 *.conf
 *.bak
 *.new
+
+# Copias de trabajo de otras sesiones (no son código de la app)
+.claude/worktrees/*/

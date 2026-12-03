@@ -2,6 +2,26 @@
 
 Formato libre, en español, de más reciente a más antiguo.
 
+## 2.1.2 — 2026-12-02 · Actualización de seguridad de Next.js
+
+- **Seguridad.** Next.js pasa de la 16.3.3 a la 16.4.6, con los parches de sus
+  dependencias internas (`sharp`, `source-map-js`) y de las herramientas de
+  desarrollo y pruebas (`vitest`, `vite`, `cross-spawn`, `brace-expansion`,
+  `minimatch`, `@humanfs/node`). Sin saltos de versión mayor en dependencias
+  directas y sin cambios en el código de la app.
+- Lo relevante para GeoBreath eran los avisos del optimizador de imágenes
+  (`/_next/image`); el resto afecta a funciones que la app no usa.
+
+## 2.1.1 — 2026-12-02 · La figura encaja en paneles de aula con navegador antiguo
+
+- **Corrección.** En pantallas interactivas con un Chrome anterior al 108
+  (visto en un panel de aula con Android 11 y Chrome 99) la figura salía
+  cortada en reposo: la altura de la escena dependía solo de la unidad `dvh`,
+  que ese navegador no entiende. Ahora se fija primero en `vh` y `dvh` queda
+  como mejora donde existe.
+- El marco de la figura se ancla a su hueco en vez de medirse con porcentajes.
+- Mantenimiento: `.claude/` queda fuera de la comprobación de tipos y del lint.
+
 ## 2.1.0 — 2026-12-01 · Escenario único, accesibilidad universal y sin registro
 
 - **La portada es la figura.** Ocupa toda la pantalla y es el único control

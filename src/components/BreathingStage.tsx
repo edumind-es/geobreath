@@ -469,9 +469,11 @@ export default function BreathingStage({
         </>
     );
 
+    // «pleno»: el marco se ancla a su hueco (que debe ser `relative`) en vez de
+    // medirse con porcentajes; así encaja también en navegadores antiguos.
     const clasesMarco =
         variante === "pleno"
-            ? "relative flex h-full w-full items-center justify-center overflow-hidden p-3 sm:p-5"
+            ? "absolute inset-0 flex items-center justify-center overflow-hidden p-3 sm:p-5"
             : "geo-stage relative flex h-full w-full items-center justify-center overflow-hidden rounded-[1.25rem] p-2 sm:p-6";
 
     // Con `onToggle`, la escena entera es el botón: el objetivo táctil más

@@ -13,6 +13,8 @@ const eslintConfig = defineConfig([
     "build/**",
     "dist/**",
     "next-env.d.ts",
+    // Copias de trabajo de otras sesiones: no son código de la app.
+    ".claude/**",
   ]),
 ]);
 
