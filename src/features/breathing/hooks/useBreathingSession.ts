@@ -164,7 +164,11 @@ export function useBreathingSession() {
             ? t.customized
             : activeShapeLabel;
     const comaDecimal = lang !== "en" && lang !== "zh";
-    const textoSegundos = (valor: number) => (comaDecimal ? String(valor).replace(".", ",") : String(valor));
+    // Con `decimales` se fija el número de cifras (editor: «4,0 s»); sin él, las justas («4», «5,5»).
+    const textoSegundos = (valor: number, decimales?: number) => {
+        const texto = decimales === undefined ? String(valor) : valor.toFixed(decimales);
+        return comaDecimal ? texto.replace(".", ",") : texto;
+    };
     /** «4-7-8», «5,5-5,5» o, si son muchos lados iguales, «6 × 2,5 s». */
     const formatearTiempos = (pasos: PhaseStep[]) =>
         pasos.length > 4 && pasos.every((paso) => paso.seconds === pasos[0].seconds)
@@ -627,6 +631,7 @@ export function useBreathingSession() {
         guiaActivaId: guiaActiva?.id ?? null,
         programaActivoId: programaActivo?.id ?? null,
         formatearTiempos,
+        textoSegundos,
         pattern,
         ladosEfectivos,
         pasosEditables,

@@ -46,8 +46,8 @@ const speechLocaleMap: Record<Language, string> = {
 };
 
 // Idiomas con clips de voz pregrabados en /public/audio (generados con síntesis
-// de voz; el servicio concreto está pendiente de confirmar por el autor, ver
-// CREDITS.md). El resto (p. ej. euskera) cae al sintetizador del navegador.
+// de voz, mediante la API de Google, ver CREDITS.md). El resto (p. ej.
+// euskera) cae al sintetizador del navegador.
 const CLIP_LANGS = new Set<Language>(["es", "gl", "cat", "en", "zh"]);
 
 export function useBreathingFeedback(phase: Phase, isPlaying: boolean, options: FeedbackOptions) {

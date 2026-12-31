@@ -58,9 +58,11 @@ export default function BreathingPanel({ session }: BreathingPanelProps) {
 
     // Con rondas fijadas (un programa, o el modo aula) se enseña el avance.
     const cuentaCiclos = objetivoRondas !== null ? `${cycles}/${objetivoRondas}` : `${cycles}`;
+    // «1 ciclo», pero «0 ciclos», «2 ciclos» y «1/3 ciclos».
+    const palabraCiclos = objetivoRondas === null && cycles === 1 ? t.cycleSingular : t.cycles.toLowerCase();
     const resumen =
         sessionTime > 0
-            ? `${rondasHechas ? `${t.roundsDone} · ` : ""}${formatTime(sessionTime)} · ${cuentaCiclos} ${t.cycles.toLowerCase()}`
+            ? `${rondasHechas ? `${t.roundsDone} · ` : ""}${formatTime(sessionTime)} · ${cuentaCiclos} ${palabraCiclos}`
             : t.tapToStart;
 
     // «Coherencia 5-5» ya dice sus tiempos: no se repiten al lado.

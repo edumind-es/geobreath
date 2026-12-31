@@ -30,9 +30,12 @@ const ACENTO: Record<Phase, string> = {
 function PasoSegundos({
     valor,
     etiqueta,
+    textoSegundos,
     onCambio,
 }: {
     valor: number;
+    /** Formato de números de la sesión: el separador decimal sigue al idioma. */
+    textoSegundos: (valor: number, decimales?: number) => string;
     etiqueta: string;
     onCambio: (segundos: number) => void;
 }) {
@@ -48,7 +51,7 @@ function PasoSegundos({
                 −
             </button>
             <span className="min-w-[3.5rem] text-center font-mono text-sm font-semibold text-ink" aria-live="off">
-                {valor.toFixed(1)} s
+                {textoSegundos(valor, 1)} s
             </span>
             <button
                 type="button"
@@ -91,6 +94,7 @@ export default function EditorTiempos({ session }: { session: BreathingSession }
         aplicarPatron,
         borrarPatron,
         olvidarDatosLocales,
+        textoSegundos,
     } = session;
 
     const [nombre, setNombre] = useState("");
@@ -136,10 +140,10 @@ export default function EditorTiempos({ session }: { session: BreathingSession }
             {/* Lectura del ciclo */}
             <div className="mb-4 flex flex-wrap items-center gap-2 font-mono text-xs">
                 <span className="rounded-md border border-rule bg-paper px-3 py-1 text-ink">
-                    {t.cycleDuration}: {duracionCicloActual.toFixed(1)} s
+                    {t.cycleDuration}: {textoSegundos(duracionCicloActual, 1)} s
                 </span>
                 <span className="rounded-md border border-rule bg-paper px-3 py-1 text-ink">
-                    {respiracionesPorMinuto.toFixed(1)} {t.breathsPerMin}
+                    {textoSegundos(respiracionesPorMinuto, 1)} {t.breathsPerMin}
                 </span>
             </div>
 
@@ -175,6 +179,7 @@ export default function EditorTiempos({ session }: { session: BreathingSession }
 
                         <PasoSegundos
                             valor={paso.seconds}
+                            textoSegundos={textoSegundos}
                             etiqueta={`${phaseLabel(paso.phase, t)} ${indice + 1}`}
                             onCambio={(segundos) =>
                                 avanzado ? editarPasoLibre(indice, { seconds: segundos }) : cambiarTiempoLado(indice, segundos)

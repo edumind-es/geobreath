@@ -29,6 +29,7 @@ function Grupo({ titulo, children }: { titulo: string; children: ReactNode }) {
 // guardan solo en este dispositivo.
 export default function AccesibilidadPanel({ session }: { session: BreathingSession }) {
     const { t, accesibilidad, cambiarAccesibilidad, sound, vibe, tts, showPictos, setSound, setVibe, setTts, setShowPictos } = session;
+    const estados = { on: t.toggleOn, off: t.toggleOff };
 
     return (
         <>
@@ -38,6 +39,7 @@ export default function AccesibilidadPanel({ session }: { session: BreathingSess
                     activeIcon={<Contrast size={18} />}
                     label={t.highContrast}
                     description={t.highContrastDesc}
+                    stateText={estados}
                     onClick={() => cambiarAccesibilidad("altoContraste", !accesibilidad.altoContraste)}
                 />
                 <ToggleControl
@@ -45,6 +47,7 @@ export default function AccesibilidadPanel({ session }: { session: BreathingSess
                     activeIcon={<Type size={18} />}
                     label={t.largeText}
                     description={t.largeTextDesc}
+                    stateText={estados}
                     onClick={() => cambiarAccesibilidad("textoGrande", !accesibilidad.textoGrande)}
                 />
                 <ToggleControl
@@ -52,6 +55,7 @@ export default function AccesibilidadPanel({ session }: { session: BreathingSess
                     activeIcon={<MessageSquare size={18} />}
                     label={t.voice}
                     description={t.voiceDesc}
+                    stateText={estados}
                     onClick={() => setTts((valor) => !valor)}
                 />
             </Grupo>
@@ -62,6 +66,7 @@ export default function AccesibilidadPanel({ session }: { session: BreathingSess
                     activeIcon={<Sun size={18} />}
                     label={t.visualCue}
                     description={t.visualCueDesc}
+                    stateText={estados}
                     onClick={() => cambiarAccesibilidad("avisoVisual", !accesibilidad.avisoVisual)}
                 />
                 <ToggleControl
@@ -69,6 +74,7 @@ export default function AccesibilidadPanel({ session }: { session: BreathingSess
                     activeIcon={<Vibrate size={18} />}
                     label={t.vibration}
                     description={t.vibrationDesc}
+                    stateText={estados}
                     onClick={() => setVibe((valor) => !valor)}
                 />
                 <ToggleControl
@@ -77,6 +83,7 @@ export default function AccesibilidadPanel({ session }: { session: BreathingSess
                     inactiveIcon={<VolumeX size={18} />}
                     label={t.sound}
                     description={t.soundDesc}
+                    stateText={estados}
                     onClick={() => setSound((valor) => !valor)}
                 />
             </Grupo>
@@ -87,6 +94,7 @@ export default function AccesibilidadPanel({ session }: { session: BreathingSess
                     activeIcon={<ImageIcon size={18} />}
                     label={t.pictograms}
                     description={t.pictogramsDesc}
+                    stateText={estados}
                     onClick={() => setShowPictos((valor) => !valor)}
                 />
                 <ToggleControl
@@ -94,6 +102,7 @@ export default function AccesibilidadPanel({ session }: { session: BreathingSess
                     activeIcon={<Timer size={18} />}
                     label={t.countSeconds}
                     description={t.countSecondsDesc}
+                    stateText={estados}
                     onClick={() => cambiarAccesibilidad("cuentaSegundos", !accesibilidad.cuentaSegundos)}
                 />
             </Grupo>
@@ -104,6 +113,7 @@ export default function AccesibilidadPanel({ session }: { session: BreathingSess
                     activeIcon={<Feather size={18} />}
                     label={t.lessMotion}
                     description={t.lessMotionDesc}
+                    stateText={estados}
                     onClick={() => cambiarAccesibilidad("menosMovimiento", !accesibilidad.menosMovimiento)}
                 />
             </Grupo>

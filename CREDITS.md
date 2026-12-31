@@ -18,8 +18,8 @@ La misma fórmula de atribución aparece en la pantalla de ayuda de la app.
 ## Clips de voz (`public/audio/{es,gl,cat,en,zh}/{I,E,H}.mp3`)
 
 Quince clips de unos dos segundos («inspira», «exhala», «aguanta» en cinco
-idiomas), pregrabados con síntesis de voz. **Pendiente de confirmar el servicio
-por el autor.** El euskera no tiene clips y usa el sintetizador del navegador
+idiomas), pregrabados con síntesis de voz, mediante la API de Google. El
+euskera no tiene clips y usa el sintetizador del navegador
 (`speechSynthesis`).
 
 ## Tipografías (SIL Open Font License 1.1, ver [OFL.txt](OFL.txt))
