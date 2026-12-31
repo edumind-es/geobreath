@@ -83,8 +83,9 @@ export default function RootLayout({
     children: React.ReactNode;
 }>) {
     return (
-        <html lang="es">
-            <body className={`${display.variable} ${body.variable} ${mono.variable}`}>
+        <html lang="es" className={`${display.variable} ${body.variable} ${mono.variable}`}>
+            {/* Las variables de next/font van en <html>: las --lm-* y --font-* se calculan en :root */}
+            <body>
                 {/* Identidad Sistema Lámina (nivel 1): barra de mundos EDUmind */}
                 <div className="lm-plate-top lm-plate-top--compact" aria-hidden="true">
                     <i /><i /><i /><i /><i />
@@ -93,7 +94,7 @@ export default function RootLayout({
                 <PWARegister />
                 <EDUmindFooter
                     appName="GeoBreath"
-                    version="2.1.2"
+                    version="2.1.3"
                     versionStage="Stable"
                     feedbackUrl="https://github.com/edumind-es/geobreath/issues"
                     homeHref="/"

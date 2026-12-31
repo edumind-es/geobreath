@@ -41,6 +41,8 @@ export interface AppTranslations {
     recoverDesc: string;
     sessionTime: string;
     cycles: string;
+    /** Singular, en minúscula, para la cuenta «1 ciclo». */
+    cycleSingular: string;
     goal: string;
     distracted: string;
     challengeWon: string;
@@ -143,6 +145,9 @@ export interface AppTranslations {
     lessMotion: string;
     lessMotionDesc: string;
     a11yAlways: string;
+    // Estado de los interruptores de accesibilidad
+    toggleOn: string;
+    toggleOff: string;
     // Lista «Elegir respiración»
     chooseBreathing: string;
     breathings: string;
@@ -176,6 +181,7 @@ export const translations: Record<Language, AppTranslations> = {
         recoverDesc: "Hexágono · 2.5 s · vibración activa",
         sessionTime: "Tiempo de sesión",
         cycles: "Ciclos",
+        cycleSingular: "ciclo",
         goal: "Meta",
         distracted: "Me despisté",
         challengeWon: "Reto superado",
@@ -200,7 +206,7 @@ export const translations: Record<Language, AppTranslations> = {
         help: "Ayuda",
         close: "Cerrar",
         credits: "Créditos y referencias",
-        creditsVoice: "Clips de voz: pregrabados con síntesis de voz; pendiente de confirmar el servicio por el autor.",
+        creditsVoice: "Clips de voz: pregrabados con síntesis de voz, mediante la API de Google.",
         creditsReference: "Suspiro fisiológico:",
         currentPhase: "Fase actual",
         howToUse: "Cómo usarlo",
@@ -277,6 +283,8 @@ export const translations: Record<Language, AppTranslations> = {
         lessMotion: "Menos movimiento",
         lessMotionDesc: "La figura no cambia de tamaño ni deja estela.",
         a11yAlways: "Siempre activo: cada fase se distingue por palabra, símbolo y color; toda la figura es un botón; funciona con teclado (espacio) y con lector de pantalla.",
+        toggleOn: "Activado",
+        toggleOff: "Desactivado",
         chooseBreathing: "Elegir respiración",
         breathings: "Respiraciones",
         breathingsDesc: "Sin límite de tiempo: paras cuando quieras.",
@@ -307,6 +315,7 @@ export const translations: Record<Language, AppTranslations> = {
         recoverDesc: "Hexágono · 2.5 s · vibración activa",
         sessionTime: "Tempo de sesión",
         cycles: "Ciclos",
+        cycleSingular: "ciclo",
         goal: "Meta",
         distracted: "Despisteime",
         challengeWon: "Reto superado",
@@ -331,7 +340,7 @@ export const translations: Record<Language, AppTranslations> = {
         help: "Axuda",
         close: "Pechar",
         credits: "Créditos e referencias",
-        creditsVoice: "Clips de voz: pregravados con síntese de voz; pendente de confirmar o servizo polo autor.",
+        creditsVoice: "Clips de voz: pregravados con síntese de voz, mediante a API de Google.",
         creditsReference: "Suspiro fisiolóxico:",
         currentPhase: "Fase actual",
         howToUse: "Como usalo",
@@ -408,6 +417,8 @@ export const translations: Record<Language, AppTranslations> = {
         lessMotion: "Menos movemento",
         lessMotionDesc: "A figura non cambia de tamaño nin deixa ronsel.",
         a11yAlways: "Sempre activo: cada fase distínguese por palabra, símbolo e cor; toda a figura é un botón; funciona con teclado (espazo) e con lector de pantalla.",
+        toggleOn: "Activado",
+        toggleOff: "Desactivado",
         chooseBreathing: "Elixir respiración",
         breathings: "Respiracións",
         breathingsDesc: "Sen límite de tempo: paras cando queiras.",
@@ -438,6 +449,7 @@ export const translations: Record<Language, AppTranslations> = {
         recoverDesc: "Hexàgon · 2.5 s · vibració activa",
         sessionTime: "Temps de sessió",
         cycles: "Cicles",
+        cycleSingular: "cicle",
         goal: "Meta",
         distracted: "M'he despistat",
         challengeWon: "Repte superat",
@@ -462,7 +474,7 @@ export const translations: Record<Language, AppTranslations> = {
         help: "Ajuda",
         close: "Tancar",
         credits: "Crèdits i referències",
-        creditsVoice: "Clips de veu: pregravats amb síntesi de veu; pendent de confirmar el servei per l'autor.",
+        creditsVoice: "Clips de veu: pregravats amb síntesi de veu, mitjançant l'API de Google.",
         creditsReference: "Sospir fisiològic:",
         currentPhase: "Fase actual",
         howToUse: "Com usar-ho",
@@ -539,6 +551,8 @@ export const translations: Record<Language, AppTranslations> = {
         lessMotion: "Menys moviment",
         lessMotionDesc: "La figura no canvia de mida ni deixa estela.",
         a11yAlways: "Sempre actiu: cada fase es distingeix per paraula, símbol i color; tota la figura és un botó; funciona amb teclat (espai) i amb lector de pantalla.",
+        toggleOn: "Activat",
+        toggleOff: "Desactivat",
         chooseBreathing: "Triar respiració",
         breathings: "Respiracions",
         breathingsDesc: "Sense límit de temps: pares quan vulguis.",
@@ -569,6 +583,7 @@ export const translations: Record<Language, AppTranslations> = {
         recoverDesc: "Hexagonoa · 2.5 s · bibrazioa aktibo",
         sessionTime: "Saio denbora",
         cycles: "Zikloak",
+        cycleSingular: "ziklo",
         goal: "Helburua",
         distracted: "Despistatu naiz",
         challengeWon: "Erronka gaindituta",
@@ -593,7 +608,7 @@ export const translations: Record<Language, AppTranslations> = {
         help: "Laguntza",
         close: "Itxi",
         credits: "Kredituak eta erreferentziak",
-        creditsVoice: "Ahots-klipak: ahots-sintesiarekin aurrez grabatuak; egileak zerbitzua baieztatzeke.",
+        creditsVoice: "Ahots-klipak: ahots-sintesiarekin aurrez grabatuak, Googleren APIaren bidez.",
         creditsReference: "Hasperen fisiologikoa:",
         currentPhase: "Uneko fasea",
         howToUse: "Nola erabili",
@@ -670,6 +685,8 @@ export const translations: Record<Language, AppTranslations> = {
         lessMotion: "Mugimendu gutxiago",
         lessMotionDesc: "Irudiak ez du tamainaz aldatzen, ezta arrastorik uzten ere.",
         a11yAlways: "Beti aktibo: fase bakoitza hitzez, ikurrez eta kolorez bereizten da; irudi osoa botoi bat da; teklatuarekin (zuriunea) eta pantaila-irakurgailuarekin dabil.",
+        toggleOn: "Aktibatuta",
+        toggleOff: "Desaktibatuta",
         chooseBreathing: "Aukeratu arnasketa",
         breathings: "Arnasketak",
         breathingsDesc: "Denbora-mugarik gabe: nahi duzunean gelditu.",
@@ -700,6 +717,7 @@ export const translations: Record<Language, AppTranslations> = {
         recoverDesc: "Hexagon · 2.5 s · vibration enabled",
         sessionTime: "Session time",
         cycles: "Cycles",
+        cycleSingular: "cycle",
         goal: "Goal",
         distracted: "I got distracted",
         challengeWon: "Challenge complete",
@@ -724,7 +742,7 @@ export const translations: Record<Language, AppTranslations> = {
         help: "Help",
         close: "Close",
         credits: "Credits and references",
-        creditsVoice: "Voice clips: pre-recorded with speech synthesis; the service is pending confirmation by the author.",
+        creditsVoice: "Voice clips: pre-recorded with speech synthesis, using Google's API.",
         creditsReference: "Physiological sigh:",
         currentPhase: "Current phase",
         howToUse: "How to use it",
@@ -801,6 +819,8 @@ export const translations: Record<Language, AppTranslations> = {
         lessMotion: "Less motion",
         lessMotionDesc: "The shape does not change size or leave a trail.",
         a11yAlways: "Always on: each phase is told apart by word, symbol and colour; the whole shape is a button; it works with a keyboard (space) and with a screen reader.",
+        toggleOn: "On",
+        toggleOff: "Off",
         chooseBreathing: "Choose breathing",
         breathings: "Breathing patterns",
         breathingsDesc: "No time limit: stop whenever you like.",
@@ -831,6 +851,7 @@ export const translations: Record<Language, AppTranslations> = {
         recoverDesc: "六边形 · 2.5 秒 · 开启震动",
         sessionTime: "会话时间",
         cycles: "循环",
+        cycleSingular: "循环",
         goal: "目标",
         distracted: "我分心了",
         challengeWon: "挑战完成",
@@ -855,7 +876,7 @@ export const translations: Record<Language, AppTranslations> = {
         help: "帮助",
         close: "关闭",
         credits: "致谢与参考文献",
-        creditsVoice: "语音片段：使用语音合成预先录制；具体服务待作者确认。",
+        creditsVoice: "语音片段：使用语音合成预先录制，通过 Google 的 API 生成。",
         creditsReference: "生理性叹息：",
         currentPhase: "当前阶段",
         howToUse: "使用方式",
@@ -932,6 +953,8 @@ export const translations: Record<Language, AppTranslations> = {
         lessMotion: "减少动态效果",
         lessMotionDesc: "图形不会改变大小，也不留拖尾。",
         a11yAlways: "始终开启：每个阶段都以文字、符号和颜色区分；整个图形就是按钮；支持键盘（空格键）和屏幕阅读器。",
+        toggleOn: "开启",
+        toggleOff: "关闭",
         chooseBreathing: "选择呼吸方式",
         breathings: "呼吸方式",
         breathingsDesc: "不限时间：随时可以停下。",

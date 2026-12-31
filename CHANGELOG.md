@@ -2,6 +2,20 @@
 
 Formato libre, en español, de más reciente a más antiguo.
 
+## 2.1.3 — 2026-12-30 · Fuentes de marca, textos y créditos
+
+- **Corrección.** Las fuentes de marca (Bricolage Grotesque, Poppins, IBM Plex
+  Mono) vuelven a aplicarse: sus variables estaban en `<body>` y hacían falta
+  en `<html>`.
+- El estado de los interruptores de accesibilidad se traduce («Activado» /
+  «Desactivado») en los seis idiomas.
+- Los decimales del editor de tiempos siguen el separador del idioma («4,0 s»).
+- La cuenta de ciclos tiene singular («1 ciclo»).
+- Créditos indica que los clips de voz se generaron con síntesis de voz,
+  mediante la API de Google.
+- Sube la versión de la caché del service worker para que las instalaciones
+  existentes reciban estos cambios.
+
 ## 2.1.2 — 2026-12-02 · Actualización de seguridad de Next.js
 
 - **Seguridad.** Next.js pasa de la 16.3.3 a la 16.4.6, con los parches de sus
