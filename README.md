@@ -61,7 +61,7 @@ Sí. Es gratuita y libre: puedes usarla, copiarla, estudiarla y modificarla. Si 
 
 Los pictogramas son la excepción: autor, Sergio Palao; origen, [ARASAAC](https://arasaac.org); propiedad, Gobierno de Aragón (España); licencia CC BY-NC-SA, que no permite el uso comercial.
 
-El nombre y el logo EDUmind® son una marca registrada: [qué puedes hacer con ellos](TRADEMARKS.md).
+EDUmind® es marca registrada. Puedes usar la app y compartirla gratis con su nombre y su logo, sin pedir permiso. Si publicas una versión modificada, ponle otro nombre y otro logo. Para usar la marca con fines comerciales, [pide permiso](TRADEMARKS.md).
 
 GeoBreath es un proyecto personal, no un producto oficial de ninguna administración.
 
