@@ -58,4 +58,4 @@ sus límites, están en [EVIDENCIA.md](EVIDENCIA.md).
 
 Logotipo e iconos de la PWA (`public/logo_geobreath.png`, `public/icons/*`),
 textos en seis idiomas, patrones y programas: obra propia. EDUmind® es marca
-registrada y no se cede con el código (ver [TRADEMARKS.md](TRADEMARKS.md)).
+registrada y se puede compartir gratis con la app sin modificar (ver [TRADEMARKS.md](TRADEMARKS.md)).
