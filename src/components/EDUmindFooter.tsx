@@ -10,8 +10,9 @@
  * (at your option) any later version.
  *
  * EDUmind® es una marca registrada en España (OEPM), titularidad de
- * Luis Vilela Acuña. El software puede distribuirse bajo licencias
- * open-source, pero el uso de la marca EDUmind® requiere autorización.
+ * Luis Vilela Acuña. Puedes usar la app y compartirla gratis
+ * con su nombre y su logo; una versión modificada lleva los suyos.
+ * El uso comercial de la marca necesita permiso.
  *
  * Copia fiel del pie canónico de EDUmind. Se vendoriza porque el paquete
  * publicado @edumind/footer no incluye su CSS. Los colores
@@ -107,7 +108,7 @@ const translations: Record<FooterLocale, FooterTranslations> = {
         version: "Versión",
         appId: "App",
         technicalVersion: "Versión técnica",
-        trademark: "EDUmind® es una marca registrada en España (OEPM), titularidad de Luis Vilela Acuña. El uso de la marca requiere autorización.",
+        trademark: "EDUmind® es una marca registrada en España (OEPM), titularidad de Luis Vilela Acuña. Puedes usar esta app y compartirla gratis con su nombre y su logo. Si publicas una versión modificada, ponle los tuyos. Uso comercial de la marca:",
         privacy: "Privacidad",
         legalNotice: "Aviso legal",
         cookies: "Cookies",
@@ -129,7 +130,7 @@ const translations: Record<FooterLocale, FooterTranslations> = {
         version: "Version",
         appId: "App",
         technicalVersion: "Technical version",
-        trademark: "EDUmind® is a registered trademark in Spain (OEPM), owned by Luis Vilela Acuña. Use of the trademark requires authorization.",
+        trademark: "EDUmind® is a registered trademark in Spain (OEPM), owned by Luis Vilela Acuña. You may use this app and share it free of charge with its name and logo. If you publish a modified version, give it your own. Commercial use of the brand:",
         privacy: "Privacy",
         legalNotice: "Legal notice",
         cookies: "Cookies",
@@ -151,7 +152,7 @@ const translations: Record<FooterLocale, FooterTranslations> = {
         version: "Versión",
         appId: "App",
         technicalVersion: "Versión técnica",
-        trademark: "EDUmind® é unha marca rexistrada en España (OEPM), titularidade de Luis Vilela Acuña. O uso da marca require autorización.",
+        trademark: "EDUmind® é unha marca rexistrada en España (OEPM), titularidade de Luis Vilela Acuña. Podes usar esta app e compartila de balde co seu nome e o seu logo. Se publicas unha versión modificada, ponlle os teus. Uso comercial da marca:",
         privacy: "Privacidade",
         legalNotice: "Aviso legal",
         cookies: "Cookies",
