@@ -17,11 +17,13 @@ interface ToggleControlProps {
     label: string;
     /** Explicación breve de para qué sirve (opcional). */
     description?: string;
+    /** Texto del estado, ya traducido (activado / desactivado). */
+    stateText: { on: string; off: string };
     onClick: () => void;
 }
 
 // Interruptor de apoyo sensorial — estética lámina (papel + acento mundo mental)
-export default function ToggleControl({ active, activeIcon, inactiveIcon, label, description, onClick }: ToggleControlProps) {
+export default function ToggleControl({ active, activeIcon, inactiveIcon, label, description, stateText, onClick }: ToggleControlProps) {
     return (
         <button
             type="button"
@@ -45,7 +47,7 @@ export default function ToggleControl({ active, activeIcon, inactiveIcon, label,
                 <span className="text-sm font-semibold leading-tight">{label}</span>
                 {description ? <span className="mt-1 text-xs leading-5 text-ink-2">{description}</span> : null}
                 <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-ink-3">
-                    {active ? "ON" : "OFF"}
+                    {active ? stateText.on : stateText.off}
                 </span>
             </span>
         </button>

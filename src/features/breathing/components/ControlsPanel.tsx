@@ -27,7 +27,7 @@ function ShapeIcon({ value }: { value: ShapeValue }) {
 // Panel de configuración: forma, ritmo y rondas. Los apoyos sensoriales viven
 // en AccesibilidadPanel, agrupados por necesidad.
 export default function ControlsPanel({ session }: { session: BreathingSession }) {
-    const { t, sides, seconds, objetivoRondas, cambiarObjetivoRondas, activeShapeLabel, handleShapeChange, setSeconds, adjustSeconds } = session;
+    const { t, sides, seconds, objetivoRondas, cambiarObjetivoRondas, activeShapeLabel, handleShapeChange, setSeconds, adjustSeconds, textoSegundos } = session;
 
     return (
         <section className="rounded-2xl border border-rule bg-paper-2 p-5">
@@ -61,7 +61,7 @@ export default function ControlsPanel({ session }: { session: BreathingSession }
                     <label htmlFor="seconds-range" className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-2">
                         {t.seconds}
                     </label>
-                    <div className="rounded-md border border-rule bg-paper px-3 py-1 font-mono text-sm font-semibold text-ink">{seconds.toFixed(1)} s</div>
+                    <div className="rounded-md border border-rule bg-paper px-3 py-1 font-mono text-sm font-semibold text-ink">{textoSegundos(seconds, 1)} s</div>
                 </div>
 
                 <div className="mb-2 flex items-center gap-1 rounded-lg border border-rule bg-paper p-1">
@@ -75,8 +75,8 @@ export default function ControlsPanel({ session }: { session: BreathingSession }
                 </div>
 
                 <div className="flex justify-between font-mono text-[11px] text-ink-3">
-                    <span>1.0 s</span>
-                    <span>10.0 s</span>
+                    <span>{textoSegundos(1, 1)} s</span>
+                    <span>{textoSegundos(10, 1)} s</span>
                 </div>
             </div>
 
